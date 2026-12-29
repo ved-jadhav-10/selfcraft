@@ -1,7 +1,7 @@
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habit_tracker/core/db/app_database.dart';
-import 'package:habit_tracker/core/services/backup_service.dart';
+import 'package:selfcraft/core/db/app_database.dart';
+import 'package:selfcraft/core/services/backup_service.dart';
 
 void main() {
   late AppDatabase db;

@@ -1,6 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/db/app_database.dart';
@@ -26,7 +25,7 @@ class HabitDetailScreen extends ConsumerWidget {
     final habit = ref.watch(habitProvider(habitId)).value;
     if (habit == null) {
       return const SubPageScaffold(
-        children: [EmptyState(icon: LucideIcons.circleCheck, message: 'This habit no longer exists.')],
+        children: [EmptyState(icon: Icons.check_circle_rounded, message: 'This habit no longer exists.')],
       );
     }
 
@@ -48,7 +47,7 @@ class HabitDetailScreen extends ConsumerWidget {
       actions: [
         IconButton(
           tooltip: 'Edit habit',
-          icon: const Icon(LucideIcons.pencil, size: 18),
+          icon: const Icon(Icons.edit_rounded, size: 18),
           onPressed: () => showHabitForm(context, habit: habit),
         ),
       ],
@@ -104,7 +103,7 @@ class HabitDetailScreen extends ConsumerWidget {
               }
               if (context.mounted) context.pop();
             },
-            icon: Icon(archived ? LucideIcons.archiveRestore : LucideIcons.archive, size: 16),
+            icon: Icon(archived ? Icons.unarchive_rounded : Icons.archive_rounded, size: 16),
             label: Text(archived ? 'Restore habit' : 'Archive habit'),
             style: OutlinedButton.styleFrom(
               foregroundColor: c.text,

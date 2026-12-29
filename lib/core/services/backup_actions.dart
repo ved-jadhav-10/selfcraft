@@ -19,10 +19,10 @@ class BackupActions {
     final json = await BackupService(_db).exportJson();
     final dir = await getTemporaryDirectory();
     final stamp = DateFormat('yyyy-MM-dd').format(DateTime.now());
-    final file = File('${dir.path}/habit-tracker-backup-$stamp.json');
+    final file = File('${dir.path}/selfcraft-backup-$stamp.json');
     await file.writeAsString(json);
     await SharePlus.instance.share(
-      ShareParams(files: [XFile(file.path)], subject: 'Habit tracker backup'),
+      ShareParams(files: [XFile(file.path)], subject: 'Selfcraft backup'),
     );
   }
 

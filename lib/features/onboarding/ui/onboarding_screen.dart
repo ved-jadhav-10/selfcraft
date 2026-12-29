@@ -1,5 +1,4 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/db/providers.dart';
@@ -201,10 +200,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       title: 'Welcome',
       subtitle: 'One quiet place for your habits, plans and health. Everything stays on this phone.',
       children: [
-        point(LucideIcons.sun, 'Today', 'Your habits, tasks, meals and sleep at a glance.'),
-        point(LucideIcons.calendarDays, 'Plan', 'A to-do list and a simple calendar.'),
-        point(LucideIcons.layoutGrid, 'Track', 'Pages for food, workouts, mood, money and more.'),
-        point(LucideIcons.chartNoAxesColumn, 'Insights', 'How your week and month went.'),
+        point(Icons.wb_sunny_rounded, 'Today', 'Your habits, tasks, meals and sleep at a glance.'),
+        point(Icons.calendar_month_rounded, 'Plan', 'A to-do list and a simple calendar.'),
+        point(Icons.grid_view_rounded, 'Track', 'Pages for food, workouts, mood, money and more.'),
+        point(Icons.bar_chart_rounded, 'Insights', 'How your week and month went.'),
       ],
     );
   }

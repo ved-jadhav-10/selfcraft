@@ -20,7 +20,7 @@ part 'app_database.g.dart';
 @DriftDatabase(tables: [TaskLists, Tasks, Subtasks, Habits, HabitLogs, SleepLogs, MoodLogs, BodyLogs, Events, Foods, FoodLogs, SavedMeals, SavedMealItems, Exercises, Routines, RoutineExercises, WorkoutSessions, WorkoutSets, Goals, GoalMilestones, Transactions, Books, WatchItems, Fasts, FocusSessions, Settings])
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor])
-      : super(executor ?? driftDatabase(name: 'habit_tracker'));
+      : super(executor ?? driftDatabase(name: 'selfcraft'));
 
   @override
   int get schemaVersion => 9;

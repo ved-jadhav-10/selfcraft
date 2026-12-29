@@ -1,14 +1,13 @@
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habit_tracker/core/db/app_database.dart';
-import 'package:habit_tracker/core/db/providers.dart';
-import 'package:habit_tracker/core/db/tables/habits.dart';
-import 'package:habit_tracker/core/theme/app_theme.dart';
-import 'package:habit_tracker/core/utils/today_provider.dart';
-import 'package:habit_tracker/features/habits/providers.dart';
-import 'package:habit_tracker/features/today/ui/today_screen.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:selfcraft/core/db/app_database.dart';
+import 'package:selfcraft/core/db/providers.dart';
+import 'package:selfcraft/core/db/tables/habits.dart';
+import 'package:selfcraft/core/theme/app_theme.dart';
+import 'package:selfcraft/core/utils/today_provider.dart';
+import 'package:selfcraft/features/habits/providers.dart';
+import 'package:selfcraft/features/today/ui/today_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
@@ -33,7 +32,7 @@ void main() {
     ));
     await tester.pump();
 
-    await tester.tap(find.byIcon(LucideIcons.plus).first);
+    await tester.tap(find.byIcon(Icons.add_rounded).first);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Drink water'));
     await tester.pump();

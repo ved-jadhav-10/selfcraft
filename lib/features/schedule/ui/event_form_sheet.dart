@@ -1,6 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/db/app_database.dart';
@@ -158,7 +157,7 @@ class _EventFormSheetState extends ConsumerState<EventFormSheet> {
               Text('WHEN', style: label),
               const SizedBox(height: 8),
               _Field(
-                icon: LucideIcons.calendar,
+                icon: Icons.event_rounded,
                 text: DateFormat('EEE, d MMM yyyy').format(_date),
                 onTap: _pickDate,
               ),
@@ -166,7 +165,7 @@ class _EventFormSheetState extends ConsumerState<EventFormSheet> {
               Row(children: [
                 Expanded(
                   child: _Field(
-                    icon: LucideIcons.clock,
+                    icon: Icons.schedule_rounded,
                     text: _allDay ? 'All day' : _start.format(context),
                     onTap: _allDay ? null : () => _pickTime(true),
                   ),
@@ -175,7 +174,7 @@ class _EventFormSheetState extends ConsumerState<EventFormSheet> {
                   const SizedBox(width: 8),
                   Expanded(
                     child: _Field(
-                      icon: LucideIcons.arrowRight,
+                      icon: Icons.arrow_forward_rounded,
                       text: _end.format(context),
                       onTap: () => _pickTime(false),
                     ),
@@ -209,7 +208,7 @@ class _EventFormSheetState extends ConsumerState<EventFormSheet> {
                 if (widget.existing != null)
                   TextButton.icon(
                     onPressed: _delete,
-                    icon: Icon(LucideIcons.trash2, size: 16, color: c.tag(TagColor.red).foreground),
+                    icon: Icon(Icons.delete_rounded, size: 16, color: c.tag(TagColor.red).foreground),
                     label: Text('Delete',
                         style: AppText.bodyMedium.copyWith(color: c.tag(TagColor.red).foreground)),
                   ),

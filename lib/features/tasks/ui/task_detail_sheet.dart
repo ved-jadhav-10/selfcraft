@@ -1,6 +1,5 @@
 import 'package:drift/drift.dart' show Value;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/db/app_database.dart';
@@ -174,14 +173,14 @@ class _TaskDetailSheetState extends ConsumerState<TaskDetailSheet> {
                   ),
                   IconButton(
                     tooltip: 'Remove subtask',
-                    icon: Icon(LucideIcons.x, size: 16, color: c.muted),
+                    icon: Icon(Icons.close_rounded, size: 16, color: c.muted),
                     onPressed: () => repo.deleteSubtask(s.id),
                   ),
                 ]),
               Row(children: [
                 Padding(
                   padding: const EdgeInsets.all(6),
-                  child: Icon(LucideIcons.plus, size: 16, color: c.muted),
+                  child: Icon(Icons.add_rounded, size: 16, color: c.muted),
                 ),
                 Expanded(
                   child: TextField(
@@ -197,7 +196,7 @@ class _TaskDetailSheetState extends ConsumerState<TaskDetailSheet> {
               Row(children: [
                 TextButton.icon(
                   onPressed: _delete,
-                  icon: Icon(LucideIcons.trash2, size: 16, color: c.tag(TagColor.red).foreground),
+                  icon: Icon(Icons.delete_rounded, size: 16, color: c.tag(TagColor.red).foreground),
                   label: Text('Delete',
                       style: AppText.bodyMedium.copyWith(color: c.tag(TagColor.red).foreground)),
                 ),

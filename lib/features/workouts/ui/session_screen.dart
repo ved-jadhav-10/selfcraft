@@ -1,6 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/db/app_database.dart';
@@ -74,7 +73,7 @@ class SessionScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(session.name),
         actions: [
-          IconButton(tooltip: 'Delete workout', icon: const Icon(LucideIcons.trash2, size: 20), onPressed: delete),
+          IconButton(tooltip: 'Delete workout', icon: const Icon(Icons.delete_rounded, size: 20), onPressed: delete),
           if (live)
             TextButton(
               onPressed: finish,
@@ -113,7 +112,7 @@ class SessionScreen extends ConsumerWidget {
               padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
               child: OutlinedButton.icon(
                 onPressed: addExercise,
-                icon: const Icon(LucideIcons.plus, size: 16),
+                icon: const Icon(Icons.add_rounded, size: 16),
                 label: const Text('Add exercise'),
               ),
             ),
@@ -156,7 +155,7 @@ class _ExerciseBlock extends ConsumerWidget {
         if (live)
           TextButton.icon(
             onPressed: () => repo.addSet(sessionId, exercise.id),
-            icon: Icon(LucideIcons.plus, size: 14, color: c.muted),
+            icon: Icon(Icons.add_rounded, size: 14, color: c.muted),
             label: Text(cardio ? 'Add effort' : 'Add set', style: AppText.small.copyWith(color: c.muted)),
           ),
       ]),
@@ -288,7 +287,7 @@ class _SetRowState extends ConsumerState<_SetRow> {
           _field(_reps, 'reps', decimal: false),
         ],
         const SizedBox(width: 8),
-        if (_record) Icon(LucideIcons.trophy, semanticLabel: 'New record', size: 16, color: c.tag(TagColor.yellow).foreground),
+        if (_record) Icon(Icons.emoji_events_rounded, semanticLabel: 'New record', size: 16, color: c.tag(TagColor.yellow).foreground),
         const Spacer(),
         NCheckbox(
           label: 'Set ${widget.index} done',
@@ -303,7 +302,7 @@ class _SetRowState extends ConsumerState<_SetRow> {
         ),
         IconButton(
           tooltip: 'Delete set ${widget.index}',
-          icon: Icon(LucideIcons.x, size: 16, color: c.muted),
+          icon: Icon(Icons.close_rounded, size: 16, color: c.muted),
           onPressed: () => ref.read(workoutRepositoryProvider).deleteSet(widget.set.id),
         ),
       ]),

@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'app.dart';
@@ -11,8 +10,6 @@ import 'core/notifications/notification_service.dart';
 import 'core/notifications/providers.dart';
 
 Future<void> main() async {
-  // Lets release builds trim the unused Lucide weight fonts (about 3 MB); no-op at runtime.
-  LucideIcons.forceCompileTimeTreeShaking();
   runApp(await buildApp());
 }
 

@@ -1,6 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/db/app_database.dart';
@@ -34,14 +33,14 @@ class BodyScreen extends ConsumerWidget {
     return SubPageScaffold(
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => showBodyForm(context, day: today, existing: todayLog),
-        icon: const Icon(LucideIcons.scale),
+        icon: const Icon(Icons.monitor_weight_rounded),
         label: Text(todayLog == null ? 'Log today' : 'Edit today'),
       ),
       children: [
-        const PageHeader(title: 'Body', icon: LucideIcons.scale, subtitle: 'Weight and measurements'),
+        const PageHeader(title: 'Body', icon: Icons.monitor_weight_rounded, subtitle: 'Weight and measurements'),
         if (logs.isEmpty)
           const EmptyState(
-            icon: LucideIcons.scale,
+            icon: Icons.monitor_weight_rounded,
             message: 'Nothing logged yet.\nTap the button to add a weigh-in.',
           )
         else ...[

@@ -1,6 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/db/app_database.dart';
@@ -29,13 +28,13 @@ class HabitsScreen extends ConsumerWidget {
       floatingActionButton: FloatingActionButton(
         tooltip: 'Add habit',
         onPressed: () => showHabitForm(context),
-        child: const Icon(LucideIcons.plus),
+        child: const Icon(Icons.add_rounded),
       ),
       children: [
-        const PageHeader(title: 'Habits', icon: LucideIcons.circleCheck),
+        const PageHeader(title: 'Habits', icon: Icons.check_circle_rounded),
         if (habits.isEmpty)
           const EmptyState(
-            icon: LucideIcons.circleCheck,
+            icon: Icons.check_circle_rounded,
             message: 'No habits yet.\nTap + to create your first one.',
           )
         else
@@ -84,7 +83,7 @@ class _HabitRow extends ConsumerWidget {
             style: AppText.mono.copyWith(color: c.muted, fontSize: 12),
           ),
           const SizedBox(width: 6),
-          Icon(LucideIcons.chevronRight, size: 16, color: c.muted),
+          Icon(Icons.chevron_right_rounded, size: 16, color: c.muted),
         ]),
       ),
     );

@@ -49,3 +49,6 @@ app.*.map.json
 
 # tooling
 .serena/
+
+# Rendered promo video (large; rebuild from promo/source)
+promo/*.mp4

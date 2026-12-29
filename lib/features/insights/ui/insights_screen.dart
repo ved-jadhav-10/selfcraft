@@ -1,6 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/db/app_database.dart';
@@ -54,7 +53,7 @@ class _InsightsScreenState extends ConsumerState<InsightsScreen> {
       child: ListView(
         padding: const EdgeInsets.only(bottom: 32),
         children: [
-          const PageHeader(title: 'Insights', icon: LucideIcons.chartNoAxesColumn, subtitle: 'How things are going'),
+          const PageHeader(title: 'Insights', icon: Icons.bar_chart_rounded, subtitle: 'How things are going'),
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 0, 8, 8),
             child: Row(children: [
@@ -74,12 +73,12 @@ class _InsightsScreenState extends ConsumerState<InsightsScreen> {
               ),
               IconButton(
                 tooltip: _month ? 'Previous month' : 'Previous week',
-                icon: Icon(LucideIcons.chevronLeft, size: 18, color: c.muted),
+                icon: Icon(Icons.chevron_left_rounded, size: 18, color: c.muted),
                 onPressed: () => setState(() => _offset--),
               ),
               IconButton(
                 tooltip: _month ? 'Next month' : 'Next week',
-                icon: Icon(LucideIcons.chevronRight, size: 18, color: _offset >= 0 ? c.border : c.muted),
+                icon: Icon(Icons.chevron_right_rounded, size: 18, color: _offset >= 0 ? c.border : c.muted),
                 onPressed: _offset >= 0 ? null : () => setState(() => _offset++),
               ),
             ]),
@@ -104,7 +103,7 @@ class _InsightsScreenState extends ConsumerState<InsightsScreen> {
           const SizedBox(height: 20),
           _heading(context, 'Habits'),
           if (habits.isEmpty)
-            const EmptyState(icon: LucideIcons.circleCheck, message: 'Add habits to see how you do.')
+            const EmptyState(icon: Icons.check_circle_rounded, message: 'Add habits to see how you do.')
           else if (_month)
             MonthHeatCalendar(month: range.from, scores: insights.dayScores, today: today)
           else
@@ -208,6 +207,6 @@ class _InsightsScreenState extends ConsumerState<InsightsScreen> {
 
   Widget _correlation(String title, String text) => Padding(
         padding: const EdgeInsets.only(top: 8),
-        child: Callout(icon: LucideIcons.lightbulb, text: '$title: $text'),
+        child: Callout(icon: Icons.lightbulb_rounded, text: '$title: $text'),
       );
 }

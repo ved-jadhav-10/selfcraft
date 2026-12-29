@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habit_tracker/core/db/app_database.dart';
-import 'package:habit_tracker/core/db/tables/habits.dart';
-import 'package:habit_tracker/features/habits/domain/habit_logic.dart';
+import 'package:selfcraft/core/db/app_database.dart';
+import 'package:selfcraft/core/db/tables/habits.dart';
+import 'package:selfcraft/features/habits/domain/habit_logic.dart';
 
 final _today = DateTime(2026, 12, 2); // a Wednesday
 

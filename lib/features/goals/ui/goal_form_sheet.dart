@@ -1,6 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/db/app_database.dart';
@@ -127,14 +126,14 @@ class _GoalFormSheetState extends ConsumerState<GoalFormSheet> {
                 Expanded(
                   child: OutlinedButton.icon(
                     onPressed: _pickDate,
-                    icon: const Icon(LucideIcons.calendar, size: 16),
+                    icon: const Icon(Icons.event_rounded, size: 16),
                     label: Text(_target == null ? 'Target date' : DateFormat('d MMM yyyy').format(_target!)),
                   ),
                 ),
                 if (_target != null)
                   IconButton(
                     tooltip: 'Clear target date',
-                    icon: Icon(LucideIcons.x, size: 16, color: c.muted),
+                    icon: Icon(Icons.close_rounded, size: 16, color: c.muted),
                     onPressed: () => setState(() => _target = null),
                   ),
               ]),
@@ -151,7 +150,7 @@ class _GoalFormSheetState extends ConsumerState<GoalFormSheet> {
                 if (widget.existing != null)
                   TextButton.icon(
                     onPressed: _delete,
-                    icon: Icon(LucideIcons.trash2, size: 16, color: c.tag(TagColor.red).foreground),
+                    icon: Icon(Icons.delete_rounded, size: 16, color: c.tag(TagColor.red).foreground),
                     label: Text('Delete',
                         style: AppText.bodyMedium.copyWith(color: c.tag(TagColor.red).foreground)),
                   ),

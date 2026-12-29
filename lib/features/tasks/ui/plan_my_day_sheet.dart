@@ -1,5 +1,4 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/db/app_database.dart';
@@ -58,7 +57,7 @@ class _PlanMyDaySheetState extends ConsumerState<_PlanMyDaySheet> {
                 style: AppText.small.copyWith(color: c.muted)),
           ),
           if (candidates.isEmpty)
-            const EmptyState(icon: LucideIcons.inbox, message: 'Nothing in the backlog.\nAdd tasks to Someday first.')
+            const EmptyState(icon: Icons.inbox_rounded, message: 'Nothing in the backlog.\nAdd tasks to Someday first.')
           else
             Flexible(
               child: ListView(shrinkWrap: true, children: [
@@ -113,7 +112,7 @@ class PlanMyDayButton extends StatelessWidget {
     return TextButton.icon(
       style: TextButton.styleFrom(visualDensity: VisualDensity.compact),
       onPressed: () => showPlanMyDay(context),
-      icon: Icon(LucideIcons.listPlus, size: 16, color: c.muted),
+      icon: Icon(Icons.playlist_add_rounded, size: 16, color: c.muted),
       label: Text('Plan my day', style: AppText.small.copyWith(color: c.muted)),
     );
   }

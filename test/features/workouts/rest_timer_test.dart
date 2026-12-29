@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habit_tracker/features/workouts/domain/rest_timer.dart';
+import 'package:selfcraft/features/workouts/domain/rest_timer.dart';
 
 void main() {
   final now = DateTime(2026, 12, 2, 10);

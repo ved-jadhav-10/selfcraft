@@ -6,28 +6,28 @@ const _mono = 'JetBrainsMono';
 /// Notion-like type scale. Colours are applied by the theme.
 class AppText {
   static const pageTitle = TextStyle(
-    fontFamily: _sans, fontSize: 30, fontWeight: FontWeight.w700, height: 1.2);
+    fontFamily: _sans, fontSize: 30, fontWeight: FontWeight.w800, height: 1.2);
   static const h1 = TextStyle(
-    fontFamily: _sans, fontSize: 24, fontWeight: FontWeight.w700, height: 1.25);
+    fontFamily: _sans, fontSize: 24, fontWeight: FontWeight.w800, height: 1.25);
   static const h2 = TextStyle(
-    fontFamily: _sans, fontSize: 19, fontWeight: FontWeight.w600, height: 1.3);
+    fontFamily: _sans, fontSize: 19, fontWeight: FontWeight.w700, height: 1.3);
   static const h3 = TextStyle(
-    fontFamily: _sans, fontSize: 16, fontWeight: FontWeight.w600, height: 1.35);
+    fontFamily: _sans, fontSize: 16, fontWeight: FontWeight.w700, height: 1.35);
   static const body = TextStyle(
-    fontFamily: _sans, fontSize: 15, fontWeight: FontWeight.w400, height: 1.45);
-  static const bodyMedium = TextStyle(
     fontFamily: _sans, fontSize: 15, fontWeight: FontWeight.w500, height: 1.45);
+  static const bodyMedium = TextStyle(
+    fontFamily: _sans, fontSize: 15, fontWeight: FontWeight.w600, height: 1.45);
   static const small = TextStyle(
-    fontFamily: _sans, fontSize: 13, fontWeight: FontWeight.w400, height: 1.4);
+    fontFamily: _sans, fontSize: 13, fontWeight: FontWeight.w500, height: 1.4);
   static const label = TextStyle(
-    fontFamily: _sans, fontSize: 12, fontWeight: FontWeight.w500, height: 1.3,
+    fontFamily: _sans, fontSize: 12, fontWeight: FontWeight.w600, height: 1.3,
     letterSpacing: 0.2);
 
   /// Numbers in stats and dashboards.
   static const mono = TextStyle(
-    fontFamily: _mono, fontSize: 14, fontWeight: FontWeight.w500, height: 1.3);
+    fontFamily: _mono, fontSize: 14, fontWeight: FontWeight.w600, height: 1.3);
   static const monoLarge = TextStyle(
-    fontFamily: _mono, fontSize: 28, fontWeight: FontWeight.w500, height: 1.15);
+    fontFamily: _mono, fontSize: 28, fontWeight: FontWeight.w600, height: 1.15);
 }
 
 TextTheme buildTextTheme(Color text, Color muted) => TextTheme(

@@ -1,4 +1,3 @@
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/db/app_database.dart';
@@ -54,7 +53,7 @@ class _ServingSheetState extends State<_ServingSheet> {
               IconButton.outlined(
                 tooltip: 'Fewer servings',
                 onPressed: () => _change(-0.5),
-                icon: const Icon(LucideIcons.minus, size: 18),
+                icon: const Icon(Icons.remove_rounded, size: 18),
               ),
               Expanded(
                 child: Column(children: [
@@ -66,7 +65,7 @@ class _ServingSheetState extends State<_ServingSheet> {
               IconButton.outlined(
                 tooltip: 'More servings',
                 onPressed: () => _change(0.5),
-                icon: const Icon(LucideIcons.plus, size: 18),
+                icon: const Icon(Icons.add_rounded, size: 18),
               ),
             ]),
             const SizedBox(height: 16),

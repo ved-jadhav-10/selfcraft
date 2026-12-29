@@ -1,5 +1,4 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/colors.dart';
@@ -41,7 +40,7 @@ class _QuickAddTaskState extends ConsumerState<QuickAddTask> {
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
       child: Row(
         children: [
-          Icon(LucideIcons.plus, size: 16, color: c.muted),
+          Icon(Icons.add_rounded, size: 16, color: c.muted),
           const SizedBox(width: 12),
           Expanded(
             child: TextField(

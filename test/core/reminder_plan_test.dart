@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habit_tracker/core/db/app_database.dart';
-import 'package:habit_tracker/core/db/tables/events.dart';
-import 'package:habit_tracker/core/db/tables/habits.dart';
-import 'package:habit_tracker/core/db/tables/tasks.dart';
-import 'package:habit_tracker/core/notifications/reminder_plan.dart';
+import 'package:selfcraft/core/db/app_database.dart';
+import 'package:selfcraft/core/db/tables/events.dart';
+import 'package:selfcraft/core/db/tables/habits.dart';
+import 'package:selfcraft/core/db/tables/tasks.dart';
+import 'package:selfcraft/core/notifications/reminder_plan.dart';
 
 final _at = DateTime(2026, 11, 1).toUtc();
 // Wednesday 2 December 2026, 08:00.

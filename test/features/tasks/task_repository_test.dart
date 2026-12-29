@@ -1,8 +1,8 @@
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habit_tracker/core/db/app_database.dart';
-import 'package:habit_tracker/core/db/tables/tasks.dart';
-import 'package:habit_tracker/features/tasks/data/task_repository.dart';
+import 'package:selfcraft/core/db/app_database.dart';
+import 'package:selfcraft/core/db/tables/tasks.dart';
+import 'package:selfcraft/features/tasks/data/task_repository.dart';
 
 void main() {
   late AppDatabase db;

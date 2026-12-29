@@ -1,7 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/db/app_database.dart';
@@ -36,7 +35,7 @@ class FocusScreen extends ConsumerWidget {
       children: [
         PageHeader(
           title: 'Focus',
-          icon: LucideIcons.focus,
+          icon: Icons.center_focus_strong_rounded,
           subtitle: 'Today: ${formatSpan(Duration(minutes: totalFocus(today)))} focused',
         ),
         if (active != null) _ActiveFocus(session: active) else const _StartFocus(),
@@ -54,7 +53,7 @@ class FocusScreen extends ConsumerWidget {
           child: Text('Recent', style: AppText.h3.copyWith(color: c.text)),
         ),
         if (recent.isEmpty)
-          const EmptyState(icon: LucideIcons.focus, message: 'No focus blocks yet.\nPick a length and start one.')
+          const EmptyState(icon: Icons.center_focus_strong_rounded, message: 'No focus blocks yet.\nPick a length and start one.')
         else
           for (final s in recent)
             Padding(
@@ -143,7 +142,7 @@ class _StartFocusState extends ConsumerState<_StartFocus> {
               padding: const EdgeInsets.symmetric(vertical: 14),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
             ),
-            icon: const Icon(LucideIcons.play, size: 16),
+            icon: const Icon(Icons.play_arrow_rounded, size: 16),
             label: const Text('Start focus'),
             onPressed: () => ref.read(focusRepositoryProvider).start(
                   at: readTime(ref),
@@ -207,7 +206,7 @@ class _ActiveFocusState extends ConsumerState<_ActiveFocus> {
               maxLines: 1, overflow: TextOverflow.ellipsis, style: AppText.small.copyWith(color: c.muted)),
           const SizedBox(height: 4),
           Text(formatClockLong(left),
-              style: AppText.mono.copyWith(color: c.text, fontSize: 36, fontWeight: FontWeight.w500)),
+              style: AppText.mono.copyWith(color: c.text, fontSize: 36, fontWeight: FontWeight.w600)),
           const SizedBox(height: 4),
           Text('of ${s.plannedMinutes} min', style: AppText.small.copyWith(color: c.muted)),
         ]),

@@ -1,6 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/colors.dart';
@@ -27,14 +26,14 @@ class GoalsScreen extends ConsumerWidget {
     return SubPageScaffold(
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => showGoalForm(context),
-        icon: const Icon(LucideIcons.plus),
+        icon: const Icon(Icons.add_rounded),
         label: const Text('New goal'),
       ),
       children: [
-        const PageHeader(title: 'Goals', icon: LucideIcons.target, subtitle: 'Where you are heading'),
+        const PageHeader(title: 'Goals', icon: Icons.flag_rounded, subtitle: 'Where you are heading'),
         if (goals.isEmpty)
           const EmptyState(
-            icon: LucideIcons.target,
+            icon: Icons.flag_rounded,
             message: 'No goals yet.\nAdd one and break it into milestones.',
           ),
         for (final g in goals) _GoalCard(item: g, today: today),
@@ -139,7 +138,7 @@ class _GoalCardState extends ConsumerState<_GoalCard> {
               ),
               IconButton(
                 tooltip: 'Remove ${m.title}',
-                icon: Icon(LucideIcons.x, size: 14, color: c.muted),
+                icon: Icon(Icons.close_rounded, size: 14, color: c.muted),
                 onPressed: () => repo.deleteMilestone(m.id),
               ),
             ]),
@@ -155,7 +154,7 @@ class _GoalCardState extends ConsumerState<_GoalCard> {
             ),
             IconButton(
               tooltip: 'Add milestone',
-              icon: Icon(LucideIcons.plus, size: 18, color: c.muted),
+              icon: Icon(Icons.add_rounded, size: 18, color: c.muted),
               onPressed: _addMilestone,
             ),
           ]),
@@ -163,7 +162,7 @@ class _GoalCardState extends ConsumerState<_GoalCard> {
             alignment: Alignment.centerLeft,
             child: TextButton.icon(
               onPressed: () => repo.setAchieved(goal.id, !achieved),
-              icon: Icon(achieved ? LucideIcons.undo2 : LucideIcons.trophy, size: 14, color: c.muted),
+              icon: Icon(achieved ? Icons.undo_rounded : Icons.emoji_events_rounded, size: 14, color: c.muted),
               label: Text(achieved ? 'Reopen goal' : 'Mark as achieved',
                   style: AppText.small.copyWith(color: c.muted)),
             ),

@@ -43,6 +43,7 @@ ThemeData _build(AppColors c, Brightness brightness) {
       backgroundColor: c.background,
       surfaceTintColor: Colors.transparent,
       indicatorColor: c.hover,
+      iconTheme: WidgetStatePropertyAll(IconThemeData(size: 24, color: c.text)),
       elevation: 0,
       height: 60,
       labelTextStyle: WidgetStatePropertyAll(AppText.label.copyWith(color: c.muted)),

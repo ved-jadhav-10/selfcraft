@@ -1,6 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/db/app_database.dart';
@@ -32,14 +31,14 @@ class MoodScreen extends ConsumerWidget {
     return SubPageScaffold(
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => showMoodForm(context, day: today, existing: todayLog),
-        icon: const Icon(LucideIcons.pencil),
+        icon: const Icon(Icons.edit_rounded),
         label: Text(todayLog == null ? 'How was today?' : 'Edit today'),
       ),
       children: [
-        const PageHeader(title: 'Mood & Journal', icon: LucideIcons.smile, subtitle: 'How the days feel'),
+        const PageHeader(title: 'Mood & Journal', icon: Icons.sentiment_satisfied_rounded, subtitle: 'How the days feel'),
         if (logs.isEmpty)
           const EmptyState(
-            icon: LucideIcons.smile,
+            icon: Icons.sentiment_satisfied_rounded,
             message: 'Nothing logged yet.\nTap the button to record today.',
           )
         else ...[
@@ -92,7 +91,7 @@ class _EntryRow extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Icon(log.mood == 0 ? LucideIcons.minus : moodIcons[log.mood - 1],
+          Icon(log.mood == 0 ? Icons.remove_rounded : moodIcons[log.mood - 1],
               semanticLabel: log.mood == 0 ? 'No mood' : moodLabels[log.mood - 1], size: 22, color: c.text),
           const SizedBox(width: 14),
           Expanded(

@@ -1,12 +1,12 @@
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habit_tracker/core/db/app_database.dart';
-import 'package:habit_tracker/core/db/providers.dart';
-import 'package:habit_tracker/core/theme/app_theme.dart';
-import 'package:habit_tracker/core/utils/today_provider.dart';
-import 'package:habit_tracker/features/plan/ui/plan_screen.dart';
-import 'package:habit_tracker/features/tasks/data/task_repository.dart';
+import 'package:selfcraft/core/db/app_database.dart';
+import 'package:selfcraft/core/db/providers.dart';
+import 'package:selfcraft/core/theme/app_theme.dart';
+import 'package:selfcraft/core/utils/today_provider.dart';
+import 'package:selfcraft/features/plan/ui/plan_screen.dart';
+import 'package:selfcraft/features/tasks/data/task_repository.dart';
 import 'package:material_ui/material_ui.dart';
 
 final _today = DateTime(2026, 12, 2);

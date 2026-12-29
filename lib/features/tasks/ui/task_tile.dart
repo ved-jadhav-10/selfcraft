@@ -1,7 +1,6 @@
 import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/db/app_database.dart';
@@ -118,7 +117,7 @@ class TaskTile extends ConsumerWidget {
         motion: const DrawerMotion(),
         extentRatio: 0.25,
         children: [
-          action(done ? 'Undo' : 'Done', done ? LucideIcons.undo2 : LucideIcons.check, TagColor.green, toggleDone),
+          action(done ? 'Undo' : 'Done', done ? Icons.undo_rounded : Icons.check_rounded, TagColor.green, toggleDone),
         ],
       ),
       endActionPane: done
@@ -127,8 +126,8 @@ class TaskTile extends ConsumerWidget {
               motion: const DrawerMotion(),
               extentRatio: 0.5,
               children: [
-                action('Tomorrow', LucideIcons.calendarArrowUp, TagColor.blue, toTomorrow),
-                action('Someday', LucideIcons.inbox, TagColor.gray, toSomeday),
+                action('Tomorrow', Icons.event_repeat_rounded, TagColor.blue, toTomorrow),
+                action('Someday', Icons.inbox_rounded, TagColor.gray, toSomeday),
               ],
             ),
       child: Semantics(

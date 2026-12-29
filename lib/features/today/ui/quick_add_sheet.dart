@@ -1,6 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/db/tables/food.dart';
@@ -37,18 +36,18 @@ MealType mealForTime(DateTime now) => switch (now.hour) {
     };
 
 final _entries = [
-  _Entry('Task', LucideIcons.squareCheck, (c, d) => _addTask(c, d)),
-  _Entry('Habit', LucideIcons.circleCheck, (c, _) => showHabitForm(c), module: 'habits'),
-  _Entry('Event', LucideIcons.calendarPlus, (c, d) => showEventForm(c, day: d)),
-  _Entry('Meal', LucideIcons.utensils, (c, d) => Navigator.of(c).push(MaterialPageRoute<void>(
+  _Entry('Task', Icons.check_box_rounded, (c, d) => _addTask(c, d)),
+  _Entry('Habit', Icons.check_circle_rounded, (c, _) => showHabitForm(c), module: 'habits'),
+  _Entry('Event', Icons.event_rounded, (c, d) => showEventForm(c, day: d)),
+  _Entry('Meal', Icons.restaurant_rounded, (c, d) => Navigator.of(c).push(MaterialPageRoute<void>(
       builder: (_) => AddFoodScreen(day: dayKey(d), meal: mealForTime(DateTime.now())))), module: 'food'),
-  _Entry('Workout', LucideIcons.dumbbell, (c, _) => c.push('/track/workouts'), module: 'workouts'),
-  _Entry('Sleep', LucideIcons.bed, (c, d) => showSleepForm(c, day: d), module: 'sleep'),
-  _Entry('Mood', LucideIcons.smile, (c, d) => showMoodForm(c, day: d), module: 'mood'),
-  _Entry('Weight', LucideIcons.scale, (c, d) => showBodyForm(c, day: d), module: 'body'),
-  _Entry('Expense', LucideIcons.wallet, (c, d) => showTransactionForm(c, day: d), module: 'finance'),
-  _Entry('Fast', LucideIcons.hourglass, (c, _) => c.push('/track/fasting'), module: 'fasting'),
-  _Entry('Focus', LucideIcons.focus, (c, _) => c.push('/track/focus'), module: 'focus'),
+  _Entry('Workout', Icons.fitness_center_rounded, (c, _) => c.push('/track/workouts'), module: 'workouts'),
+  _Entry('Sleep', Icons.bed_rounded, (c, d) => showSleepForm(c, day: d), module: 'sleep'),
+  _Entry('Mood', Icons.sentiment_satisfied_rounded, (c, d) => showMoodForm(c, day: d), module: 'mood'),
+  _Entry('Weight', Icons.monitor_weight_rounded, (c, d) => showBodyForm(c, day: d), module: 'body'),
+  _Entry('Expense', Icons.account_balance_wallet_rounded, (c, d) => showTransactionForm(c, day: d), module: 'finance'),
+  _Entry('Fast', Icons.hourglass_bottom_rounded, (c, _) => c.push('/track/fasting'), module: 'fasting'),
+  _Entry('Focus', Icons.center_focus_strong_rounded, (c, _) => c.push('/track/focus'), module: 'focus'),
 ];
 
 Future<void> _addTask(BuildContext context, DateTime today) async {

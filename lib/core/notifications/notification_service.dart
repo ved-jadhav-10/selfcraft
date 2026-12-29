@@ -116,7 +116,7 @@ class LocalNotificationService extends NotificationService {
   static Future<String> _deviceTimezone() async => (await FlutterTimezone.getLocalTimezone()).identifier;
 
   static const channelId = 'reminders';
-  static const smallIcon = 'ic_stat_check';
+  static const smallIcon = 'ic_stat_stairs';
 
   static const channel = AndroidNotificationChannel(
     channelId,

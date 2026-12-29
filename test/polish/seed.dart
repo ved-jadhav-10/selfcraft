@@ -1,20 +1,20 @@
-import 'package:habit_tracker/core/db/app_database.dart';
-import 'package:habit_tracker/core/db/tables/food.dart';
-import 'package:habit_tracker/core/db/tables/habits.dart';
-import 'package:habit_tracker/core/db/tables/life.dart';
-import 'package:habit_tracker/features/body/data/body_repository.dart';
-import 'package:habit_tracker/features/fasting/data/fasting_repository.dart';
-import 'package:habit_tracker/features/finance/data/finance_repository.dart';
-import 'package:habit_tracker/features/focus/data/focus_repository.dart';
-import 'package:habit_tracker/features/food/data/food_repository.dart';
-import 'package:habit_tracker/features/goals/data/goal_repository.dart';
-import 'package:habit_tracker/features/habits/data/habit_repository.dart';
-import 'package:habit_tracker/features/mood/data/mood_repository.dart';
-import 'package:habit_tracker/features/reading/data/reading_repository.dart';
-import 'package:habit_tracker/features/schedule/data/event_repository.dart';
-import 'package:habit_tracker/features/sleep/data/sleep_repository.dart';
-import 'package:habit_tracker/features/tasks/data/task_repository.dart';
-import 'package:habit_tracker/features/workouts/data/workout_repository.dart';
+import 'package:selfcraft/core/db/app_database.dart';
+import 'package:selfcraft/core/db/tables/food.dart';
+import 'package:selfcraft/core/db/tables/habits.dart';
+import 'package:selfcraft/core/db/tables/life.dart';
+import 'package:selfcraft/features/body/data/body_repository.dart';
+import 'package:selfcraft/features/fasting/data/fasting_repository.dart';
+import 'package:selfcraft/features/finance/data/finance_repository.dart';
+import 'package:selfcraft/features/focus/data/focus_repository.dart';
+import 'package:selfcraft/features/food/data/food_repository.dart';
+import 'package:selfcraft/features/goals/data/goal_repository.dart';
+import 'package:selfcraft/features/habits/data/habit_repository.dart';
+import 'package:selfcraft/features/mood/data/mood_repository.dart';
+import 'package:selfcraft/features/reading/data/reading_repository.dart';
+import 'package:selfcraft/features/schedule/data/event_repository.dart';
+import 'package:selfcraft/features/sleep/data/sleep_repository.dart';
+import 'package:selfcraft/features/tasks/data/task_repository.dart';
+import 'package:selfcraft/features/workouts/data/workout_repository.dart';
 
 /// Fills every module with a couple of weeks of realistic data, with long names
 /// on purpose so that layouts get stretched. Today is 2 December 2026.

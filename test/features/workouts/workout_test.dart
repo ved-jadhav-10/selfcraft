@@ -1,9 +1,9 @@
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habit_tracker/core/db/app_database.dart';
-import 'package:habit_tracker/core/db/tables/workouts.dart';
-import 'package:habit_tracker/features/workouts/data/workout_repository.dart';
-import 'package:habit_tracker/features/workouts/domain/workout_logic.dart';
+import 'package:selfcraft/core/db/app_database.dart';
+import 'package:selfcraft/core/db/tables/workouts.dart';
+import 'package:selfcraft/features/workouts/data/workout_repository.dart';
+import 'package:selfcraft/features/workouts/domain/workout_logic.dart';
 
 void main() {
   late AppDatabase db;

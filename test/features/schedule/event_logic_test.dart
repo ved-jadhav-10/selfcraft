@@ -1,9 +1,9 @@
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habit_tracker/core/db/app_database.dart';
-import 'package:habit_tracker/core/db/tables/events.dart';
-import 'package:habit_tracker/features/schedule/data/event_repository.dart';
-import 'package:habit_tracker/features/schedule/domain/event_logic.dart';
+import 'package:selfcraft/core/db/app_database.dart';
+import 'package:selfcraft/core/db/tables/events.dart';
+import 'package:selfcraft/features/schedule/data/event_repository.dart';
+import 'package:selfcraft/features/schedule/domain/event_logic.dart';
 
 Event _event(String day, EventRepeat repeat, {String? until, int? start, String title = 'e'}) {
   final at = DateTime(2026, 12, 1).toUtc();

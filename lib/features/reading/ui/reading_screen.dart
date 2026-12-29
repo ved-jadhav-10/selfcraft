@@ -1,5 +1,4 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/db/app_database.dart';
@@ -37,13 +36,13 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
     return SubPageScaffold(
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _watchlist ? showWatchForm(context) : showBookForm(context),
-        icon: const Icon(LucideIcons.plus),
+        icon: const Icon(Icons.add_rounded),
         label: Text(_watchlist ? 'Add to watchlist' : 'Add book'),
       ),
       children: [
         PageHeader(
           title: 'Reading & Watchlist',
-          icon: LucideIcons.bookOpen,
+          icon: Icons.menu_book_rounded,
           subtitle: _watchlist ? 'Movies, series and videos' : '$finishedThisMonth finished this month',
         ),
         Padding(
@@ -60,12 +59,12 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
         ),
         if (!_watchlist) ...[
           if (books.isEmpty)
-            const EmptyState(icon: LucideIcons.bookOpen, message: 'No books yet.\nAdd what you are reading or want to read.'),
+            const EmptyState(icon: Icons.menu_book_rounded, message: 'No books yet.\nAdd what you are reading or want to read.'),
           for (final status in [ReadStatus.reading, ReadStatus.toRead, ReadStatus.finished])
             ..._bookGroup(context, status, books.where((b) => b.status == status).toList()),
         ] else ...[
           if (items.isEmpty)
-            const EmptyState(icon: LucideIcons.clapperboard, message: 'Nothing on the list yet.\nAdd something to watch.'),
+            const EmptyState(icon: Icons.movie_rounded, message: 'Nothing on the list yet.\nAdd something to watch.'),
           for (final status in [WatchStatus.watching, WatchStatus.want, WatchStatus.watched, WatchStatus.dropped])
             ..._watchGroup(context, status, items.where((i) => i.status == status).toList()),
         ],
@@ -91,7 +90,7 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
             child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Icon(LucideIcons.book, size: 18, color: c.muted),
+              Icon(Icons.book_rounded, size: 18, color: c.muted),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -124,7 +123,7 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
             child: Row(children: [
-              Icon(w.kind == WatchKind.series ? LucideIcons.tv : LucideIcons.clapperboard, size: 18, color: c.muted),
+              Icon(w.kind == WatchKind.series ? Icons.tv_rounded : Icons.movie_rounded, size: 18, color: c.muted),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

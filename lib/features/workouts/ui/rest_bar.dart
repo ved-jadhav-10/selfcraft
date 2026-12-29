@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/colors.dart';
@@ -73,12 +72,12 @@ class _RestBarState extends ConsumerState<RestBar> {
           padding: const EdgeInsets.fromLTRB(20, 10, 8, 10),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             Row(children: [
-              Icon(LucideIcons.timer, size: 18, color: c.text),
+              Icon(Icons.timer_rounded, size: 18, color: c.text),
               const SizedBox(width: 8),
               Text('Rest', style: AppText.small.copyWith(color: c.muted)),
               const SizedBox(width: 10),
               Text(formatClock(rest.remaining(now)),
-                  style: AppText.mono.copyWith(color: c.text, fontSize: 20, fontWeight: FontWeight.w500)),
+                  style: AppText.mono.copyWith(color: c.text, fontSize: 20, fontWeight: FontWeight.w600)),
               const Spacer(),
               adjust('-15', -15),
               adjust('+15', 15),

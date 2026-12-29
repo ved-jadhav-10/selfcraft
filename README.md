@@ -1,6 +1,6 @@
-# Habit Tracker
+# Selfcraft
 
-A simple, Notion-style habit and life tracker for Android and iOS, built with Flutter. Everything is stored on the phone.
+**Build a better you, one day at a time.** Selfcraft is a simple self-improvement app for Android and iOS, built with Flutter. It brings your habits, health, focus, goals and money together in one place. Everything is stored on the phone.
 
 ## What it does
 
@@ -54,7 +54,7 @@ To redraw the app icon and splash: `dart run tool/make_icon.dart`, then `dart ru
 
 On GitHub: Actions tab, **Device tests**, **Run workflow** (it also runs nightly). It uses an API 34 emulator. The notification permission dialog cannot be tapped from a test, so `tool/run_device_tests.sh` grants it over `adb` first.
 
-Locally, with a device or emulator connected (and `POST_NOTIFICATIONS` granted, e.g. `adb shell pm grant com.dailyos.habit_tracker android.permission.POST_NOTIFICATIONS` after the first install):
+Locally, with a device or emulator connected (and `POST_NOTIFICATIONS` granted, e.g. `adb shell pm grant com.dailyos.selfcraft android.permission.POST_NOTIFICATIONS` after the first install):
 
 ```sh
 flutter test integration_test
@@ -88,3 +88,7 @@ Back up the keystore and both passwords somewhere safe (a password manager plus 
 - `lib/core`: database (Drift), theme, router, shared widgets, notifications, backup, home widget.
 - `lib/features/<module>`: `data` (repository), `domain` (plain logic), `providers.dart` (Riverpod), `ui`.
 - `test`: logic, repository and widget tests. `test/polish` opens every screen on a small phone with large text to catch layout problems.
+
+## Promo video
+
+`promo/source` builds the store and LinkedIn video from the real app. The `clips_*_test.dart` files record the screens with demo data, `timeline.js` holds the text and timing, `audio.js` generates the soundtrack and `render.js` renders the frames. The finished MP4 is not kept in git.

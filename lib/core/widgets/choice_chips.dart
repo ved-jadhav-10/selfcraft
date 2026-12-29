@@ -42,7 +42,7 @@ class ChoiceChips<T> extends StatelessWidget {
                 child: Text(labelOf(o),
                     style: AppText.small.copyWith(
                         color: c.text,
-                        fontWeight: selected.contains(o) ? FontWeight.w600 : FontWeight.w400)),
+                        fontWeight: selected.contains(o) ? FontWeight.w700 : FontWeight.w500)),
               ),
             ),
           ),

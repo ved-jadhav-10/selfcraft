@@ -1,6 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/db/app_database.dart';
@@ -36,14 +35,14 @@ class SleepScreen extends ConsumerWidget {
     return SubPageScaffold(
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => showSleepForm(context, day: today, existing: tonight),
-        icon: const Icon(LucideIcons.bed),
+        icon: const Icon(Icons.bed_rounded),
         label: Text(tonight == null ? 'Log last night' : 'Edit last night'),
       ),
       children: [
-        PageHeader(title: 'Sleep', icon: LucideIcons.bed, subtitle: 'Goal: ${formatHours(goal)} a night'),
+        PageHeader(title: 'Sleep', icon: Icons.bed_rounded, subtitle: 'Goal: ${formatHours(goal)} a night'),
         if (stats.nights == 0)
           const EmptyState(
-            icon: LucideIcons.moon,
+            icon: Icons.dark_mode_rounded,
             message: 'No nights logged yet.\nTap the button to log last night.',
           )
         else ...[

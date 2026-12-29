@@ -1,4 +1,3 @@
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/colors.dart';
@@ -35,7 +34,7 @@ class TagColorPicker extends StatelessWidget {
                       width: color.index == value ? 2 : 1),
                 ),
                 child: color.index == value
-                    ? Icon(LucideIcons.check, size: 14, color: c.tag(color).foreground)
+                    ? Icon(Icons.check_rounded, size: 14, color: c.tag(color).foreground)
                     : null,
               ),
             ),

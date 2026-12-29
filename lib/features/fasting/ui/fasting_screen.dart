@@ -1,6 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/db/app_database.dart';
@@ -33,7 +32,7 @@ class FastingScreen extends ConsumerWidget {
       children: [
         PageHeader(
           title: 'Fasting',
-          icon: LucideIcons.hourglass,
+          icon: Icons.hourglass_bottom_rounded,
           subtitle: active == null ? 'Plan ${planLabel(plan)}' : 'Fasting now, aiming for ${active.targetHours}h',
         ),
         if (active != null)
@@ -74,7 +73,7 @@ class FastingScreen extends ConsumerWidget {
           child: Text('History', style: AppText.h3.copyWith(color: c.text)),
         ),
         if (history.isEmpty)
-          const EmptyState(icon: LucideIcons.hourglass, message: 'No fasts yet.\nPick a window and start one.')
+          const EmptyState(icon: Icons.hourglass_bottom_rounded, message: 'No fasts yet.\nPick a window and start one.')
         else
           for (final f in history.take(30)) _FastRow(fast: f),
       ],
@@ -159,7 +158,7 @@ class _ActiveFast extends ConsumerWidget {
           Text(done ? 'Goal reached' : 'Elapsed', style: AppText.small.copyWith(color: c.muted)),
           const SizedBox(height: 4),
           Text(formatClockLong(length),
-              style: AppText.mono.copyWith(color: c.text, fontSize: 32, fontWeight: FontWeight.w500)),
+              style: AppText.mono.copyWith(color: c.text, fontSize: 32, fontWeight: FontWeight.w600)),
           const SizedBox(height: 4),
           Text(done ? '${formatSpan(-left)} past ${fast.targetHours}h' : '${formatSpan(left)} to go',
               style: AppText.small.copyWith(color: c.muted)),
@@ -167,13 +166,13 @@ class _ActiveFast extends ConsumerWidget {
       ),
       const SizedBox(height: 16),
       PropertyRow(
-        icon: LucideIcons.play,
+        icon: Icons.play_arrow_rounded,
         label: 'Started',
         value: Text(when.format(fast.startedAt), style: AppText.body.copyWith(color: c.text)),
         onTap: editStart,
       ),
       PropertyRow(
-        icon: LucideIcons.flag,
+        icon: Icons.flag_rounded,
         label: 'Goal',
         value: Text(when.format(fastGoalTime(fast)), style: AppText.body.copyWith(color: c.text)),
       ),
@@ -219,7 +218,7 @@ class _FastRow extends ConsumerWidget {
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
         child: Row(children: [
-          Icon(hit ? LucideIcons.circleCheck : LucideIcons.circle,
+          Icon(hit ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded,
               semanticLabel: hit ? 'Goal reached' : 'Goal not reached',
               size: 18, color: hit ? c.tag(TagColor.green).foreground : c.muted),
           const SizedBox(width: 12),

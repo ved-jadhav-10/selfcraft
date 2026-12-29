@@ -1,5 +1,4 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/db/app_database.dart';
@@ -71,7 +70,7 @@ class _ExercisePickerState extends ConsumerState<_ExercisePicker> {
                 onChanged: (_) => setState(() {}),
                 decoration: InputDecoration(
                   hintText: 'Search exercises',
-                  prefixIcon: Icon(LucideIcons.search, size: 18, color: c.muted),
+                  prefixIcon: Icon(Icons.search_rounded, size: 18, color: c.muted),
                 ),
               ),
             ),
@@ -96,7 +95,7 @@ class _ExercisePickerState extends ConsumerState<_ExercisePicker> {
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
                   child: Row(children: [
-                    Icon(LucideIcons.plus, size: 18, color: c.text),
+                    Icon(Icons.add_rounded, size: 18, color: c.text),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Text('Create "${_query.text.trim()}"${_muscle == null ? '' : ' ($_muscle)'}',

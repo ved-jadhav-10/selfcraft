@@ -1,14 +1,14 @@
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habit_tracker/app.dart';
-import 'package:habit_tracker/core/db/app_database.dart';
-import 'package:habit_tracker/core/db/providers.dart';
-import 'package:habit_tracker/core/notifications/notification_service.dart';
-import 'package:habit_tracker/core/notifications/providers.dart';
-import 'package:habit_tracker/core/notifications/reminder_plan.dart';
-import 'package:habit_tracker/core/settings/providers.dart';
-import 'package:habit_tracker/features/habits/providers.dart';
+import 'package:selfcraft/app.dart';
+import 'package:selfcraft/core/db/app_database.dart';
+import 'package:selfcraft/core/db/providers.dart';
+import 'package:selfcraft/core/notifications/notification_service.dart';
+import 'package:selfcraft/core/notifications/providers.dart';
+import 'package:selfcraft/core/notifications/reminder_plan.dart';
+import 'package:selfcraft/core/settings/providers.dart';
+import 'package:selfcraft/features/habits/providers.dart';
 import 'package:material_ui/material_ui.dart';
 
 class _FakeService extends NotificationService {

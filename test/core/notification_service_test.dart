@@ -1,8 +1,8 @@
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habit_tracker/core/db/app_database.dart';
-import 'package:habit_tracker/core/notifications/notification_service.dart';
-import 'package:habit_tracker/core/notifications/reminder_plan.dart';
+import 'package:selfcraft/core/db/app_database.dart';
+import 'package:selfcraft/core/notifications/notification_service.dart';
+import 'package:selfcraft/core/notifications/reminder_plan.dart';
 import 'package:timezone/timezone.dart' as tz;
 
 class _Scheduled {
@@ -85,7 +85,7 @@ void main() {
       expect(tz.local.name, 'America/New_York');
 
       final settings = backend.settings!;
-      expect(settings.android!.defaultIcon, 'ic_stat_check');
+      expect(settings.android!.defaultIcon, 'ic_stat_stairs');
       // Permission is asked for later, not on launch.
       expect(settings.iOS!.requestAlertPermission, isFalse);
       expect(settings.iOS!.requestBadgePermission, isFalse);

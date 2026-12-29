@@ -1,9 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habit_tracker/core/theme/app_theme.dart';
-import 'package:habit_tracker/core/widgets/icon_picker.dart';
-import 'package:habit_tracker/core/widgets/n_checkbox.dart';
-import 'package:habit_tracker/core/widgets/toggle_section.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:selfcraft/core/theme/app_theme.dart';
+import 'package:selfcraft/core/widgets/icon_picker.dart';
+import 'package:selfcraft/core/widgets/n_checkbox.dart';
+import 'package:selfcraft/core/widgets/toggle_section.dart';
 import 'package:material_ui/material_ui.dart';
 
 Widget _wrap(Widget child) => MaterialApp(theme: lightTheme, home: Scaffold(body: child));
@@ -37,7 +36,7 @@ void main() {
 
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byIcon(LucideIcons.star));
+    await tester.tap(find.byIcon(Icons.star_rounded));
     await tester.pumpAndSettle();
 
     expect(picked, 'star');

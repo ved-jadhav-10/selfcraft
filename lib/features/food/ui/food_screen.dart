@@ -1,6 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/db/tables/food.dart';
@@ -73,19 +72,19 @@ class _FoodScreenState extends ConsumerState<FoodScreen> {
       actions: [
         IconButton(
           tooltip: 'Daily goals',
-          icon: const Icon(LucideIcons.target, size: 20),
+          icon: const Icon(Icons.flag_rounded, size: 20),
           onPressed: () => showGoalsSheet(context),
         ),
       ],
       children: [
-        const PageHeader(title: 'Food', icon: LucideIcons.utensils, subtitle: 'Meals and macros'),
+        const PageHeader(title: 'Food', icon: Icons.restaurant_rounded, subtitle: 'Meals and macros'),
         Padding(
           padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
           child: Row(
             children: [
               IconButton(
                 tooltip: 'Previous day',
-                icon: Icon(LucideIcons.chevronLeft, size: 18, color: c.muted),
+                icon: Icon(Icons.chevron_left_rounded, size: 18, color: c.muted),
                 onPressed: () => shift(-1),
               ),
               Expanded(
@@ -97,7 +96,7 @@ class _FoodScreenState extends ConsumerState<FoodScreen> {
               ),
               IconButton(
                 tooltip: 'Next day',
-                icon: Icon(LucideIcons.chevronRight, size: 18, color: c.muted),
+                icon: Icon(Icons.chevron_right_rounded, size: 18, color: c.muted),
                 onPressed: () => shift(1),
               ),
             ],
@@ -249,12 +248,12 @@ class _MealSection extends StatelessWidget {
               if (onSaveMeal != null)
                 IconButton(
                   tooltip: 'Save $name as a meal',
-                  icon: Icon(LucideIcons.bookmarkPlus, size: 18, color: c.muted),
+                  icon: Icon(Icons.bookmark_add_rounded, size: 18, color: c.muted),
                   onPressed: onSaveMeal,
                 ),
               IconButton(
                 tooltip: 'Add to $name',
-                icon: Icon(LucideIcons.plus, size: 20, color: c.text),
+                icon: Icon(Icons.add_rounded, size: 20, color: c.text),
                 onPressed: onAdd,
               ),
             ],
@@ -268,7 +267,7 @@ class _MealSection extends StatelessWidget {
               color: c.tag(TagColor.red).background,
               alignment: Alignment.centerRight,
               padding: const EdgeInsets.only(right: 20),
-              child: Icon(LucideIcons.trash2, color: c.tag(TagColor.red).foreground),
+              child: Icon(Icons.delete_rounded, color: c.tag(TagColor.red).foreground),
             ),
             onDismissed: (_) => onDelete(e),
             child: InkWell(

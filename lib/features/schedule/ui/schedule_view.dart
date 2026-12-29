@@ -1,6 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/db/app_database.dart';
@@ -50,12 +49,12 @@ class _ScheduleViewState extends ConsumerState<ScheduleView> {
             ),
             IconButton(
               tooltip: 'Previous week',
-              icon: Icon(LucideIcons.chevronLeft, size: 18, color: c.muted),
+              icon: Icon(Icons.chevron_left_rounded, size: 18, color: c.muted),
               onPressed: () => shiftWeek(-1),
             ),
             IconButton(
               tooltip: 'Next week',
-              icon: Icon(LucideIcons.chevronRight, size: 18, color: c.muted),
+              icon: Icon(Icons.chevron_right_rounded, size: 18, color: c.muted),
               onPressed: () => shiftWeek(1),
             ),
           ]),
@@ -85,13 +84,13 @@ class _ScheduleViewState extends ConsumerState<ScheduleView> {
             ),
             TextButton.icon(
               onPressed: () => showEventForm(context, day: selected),
-              icon: Icon(LucideIcons.plus, size: 16, color: c.text),
+              icon: Icon(Icons.add_rounded, size: 16, color: c.text),
               label: Text('Add event', style: AppText.bodyMedium.copyWith(color: c.text)),
             ),
           ]),
         ),
         if (dayEvents.isEmpty)
-          const EmptyState(icon: LucideIcons.calendar, message: 'Nothing scheduled.')
+          const EmptyState(icon: Icons.event_rounded, message: 'Nothing scheduled.')
         else
           for (final e in dayEvents)
             _EventRow(event: e, onTap: () => showEventForm(context, day: selected, existing: e)),
@@ -187,7 +186,7 @@ class _EventRow extends StatelessWidget {
               Text(formatRange(event), style: AppText.small.copyWith(color: c.muted)),
             ]),
           ),
-          if (event.repeat.name != 'none') Icon(LucideIcons.repeat, semanticLabel: 'Repeats', size: 14, color: c.muted),
+          if (event.repeat.name != 'none') Icon(Icons.repeat_rounded, semanticLabel: 'Repeats', size: 14, color: c.muted),
         ]),
       ),
     );

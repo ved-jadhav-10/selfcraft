@@ -1,5 +1,5 @@
-name: habit_tracker
-description: "A new Flutter project."
+name: selfcraft
+description: "Selfcraft: build better habits and track your whole day, privately on your phone."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -41,7 +41,6 @@ dependencies:
   drift: ^2.35.4
   drift_flutter: ^0.3.1
   fl_chart: ^1.3.2
-  lucide_icons_flutter: ^4.0.5
   flutter_slidable: ^5.2.0
   intl: ^0.20.3
   uuid: ^4.6.0
@@ -120,20 +119,18 @@ flutter:
   fonts:
     - family: Inter
       fonts:
-        - asset: assets/fonts/Inter_400Regular.ttf
-          weight: 400
         - asset: assets/fonts/Inter_500Medium.ttf
           weight: 500
         - asset: assets/fonts/Inter_600SemiBold.ttf
           weight: 600
         - asset: assets/fonts/Inter_700Bold.ttf
           weight: 700
+        - asset: assets/fonts/Inter_800ExtraBold.ttf
+          weight: 800
     - family: JetBrainsMono
       fonts:
-        - asset: assets/fonts/JetBrainsMono_400Regular.ttf
-          weight: 400
-        - asset: assets/fonts/JetBrainsMono_500Medium.ttf
-          weight: 500
+        - asset: assets/fonts/JetBrainsMono_600SemiBold.ttf
+          weight: 600
 
 # App icon: regenerate with `dart run tool/make_icon.dart` then `dart run flutter_launcher_icons`.
 flutter_launcher_icons:

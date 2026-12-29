@@ -1,11 +1,10 @@
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/colors.dart';
 import '../../../core/theme/typography.dart';
 
 /// Face icons for moods 1 to 5, worst to best.
-const moodIcons = [LucideIcons.frown, LucideIcons.annoyed, LucideIcons.meh, LucideIcons.smile, LucideIcons.laugh];
+const moodIcons = [Icons.sentiment_very_dissatisfied_rounded, Icons.sentiment_dissatisfied_rounded, Icons.sentiment_neutral_rounded, Icons.sentiment_satisfied_rounded, Icons.sentiment_very_satisfied_rounded];
 
 const moodLabels = ['Awful', 'Low', 'Okay', 'Good', 'Great'];
 

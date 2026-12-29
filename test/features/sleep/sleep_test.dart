@@ -2,9 +2,9 @@ import 'dart:io';
 
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habit_tracker/core/db/app_database.dart';
-import 'package:habit_tracker/features/sleep/data/sleep_repository.dart';
-import 'package:habit_tracker/features/sleep/domain/sleep_logic.dart';
+import 'package:selfcraft/core/db/app_database.dart';
+import 'package:selfcraft/features/sleep/data/sleep_repository.dart';
+import 'package:selfcraft/features/sleep/domain/sleep_logic.dart';
 
 SleepLog _night(DateTime bed, DateTime wake, {int quality = 0}) {
   final at = DateTime(2026, 12, 1).toUtc();

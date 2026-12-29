@@ -1,6 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/db/app_database.dart';
@@ -53,7 +52,7 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
       child: ListView(
         padding: const EdgeInsets.only(bottom: 32),
         children: [
-          const PageHeader(title: 'Plan', icon: LucideIcons.calendarDays, subtitle: 'Tasks, to-dos and schedule'),
+          const PageHeader(title: 'Plan', icon: Icons.calendar_month_rounded, subtitle: 'Tasks, to-dos and schedule'),
           _PlanSwitch(view: _view, onChanged: (v) => setState(() => _view = v)),
           if (_view == _PlanView.schedule)
             const ScheduleView()
@@ -77,7 +76,7 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
             child: Column(children: [
               if (groups.someday.isEmpty)
                 const EmptyState(
-                  icon: LucideIcons.listTodo,
+                  icon: Icons.checklist_rounded,
                   message: 'Your backlog is empty.\nAdd things you want to do eventually.',
                 )
               else

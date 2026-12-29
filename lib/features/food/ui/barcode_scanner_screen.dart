@@ -1,4 +1,3 @@
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
@@ -49,7 +48,7 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen> {
             child: Padding(
               padding: const EdgeInsets.all(32),
               child: Column(mainAxisSize: MainAxisSize.min, children: [
-                Icon(LucideIcons.cameraOff, size: 32, color: c.muted),
+                Icon(Icons.no_photography_rounded, size: 32, color: c.muted),
                 const SizedBox(height: 12),
                 Text(
                   'The camera is not available.\nCheck the camera permission in your phone settings.',

@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habit_tracker/core/db/app_database.dart';
-import 'package:habit_tracker/features/insights/domain/insights_logic.dart';
+import 'package:selfcraft/core/db/app_database.dart';
+import 'package:selfcraft/features/insights/domain/insights_logic.dart';
 
 final _at = DateTime(2026, 11, 1).toUtc();
 

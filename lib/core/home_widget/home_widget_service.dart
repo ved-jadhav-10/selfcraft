@@ -32,6 +32,6 @@ class AndroidHomeWidgetService extends HomeWidgetService {
     for (final e in summary.toMap().entries) {
       await HomeWidget.saveWidgetData(e.key, e.value);
     }
-    await HomeWidget.updateWidget(qualifiedAndroidName: 'com.dailyos.habit_tracker.TodayWidgetProvider');
+    await HomeWidget.updateWidget(qualifiedAndroidName: 'com.dailyos.selfcraft.TodayWidgetProvider');
   }
 }

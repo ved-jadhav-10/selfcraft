@@ -1,4 +1,3 @@
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/colors.dart';
@@ -41,7 +40,7 @@ class _ToggleSectionState extends State<ToggleSection> {
                 AnimatedRotation(
                   turns: _open ? 0.25 : 0,
                   duration: const Duration(milliseconds: 150),
-                  child: Icon(LucideIcons.chevronRight,
+                  child: Icon(Icons.chevron_right_rounded,
                       semanticLabel: _open ? 'Expanded' : 'Collapsed', size: 16, color: c.muted),
                 ),
                 const SizedBox(width: 6),

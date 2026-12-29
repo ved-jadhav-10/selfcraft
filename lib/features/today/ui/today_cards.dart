@@ -1,6 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/db/app_database.dart';
@@ -59,7 +58,7 @@ class _Card extends StatelessWidget {
                 child,
               ]),
             ),
-            Icon(LucideIcons.chevronRight, size: 16, color: c.muted),
+            Icon(Icons.chevron_right_rounded, size: 16, color: c.muted),
           ]),
         ),
       ),
@@ -108,7 +107,7 @@ class TodayFoodCard extends ConsumerWidget {
     final total = totalOf(ref.watch(foodDayProvider(day)).value ?? const <FoodEntry>[]);
     final goals = ref.watch(foodGoalsProvider);
     return _Card(
-      icon: LucideIcons.utensils,
+      icon: Icons.restaurant_rounded,
       title: 'Food',
       onTap: () => context.push('/track/food'),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -132,7 +131,7 @@ class TodaySleepCard extends ConsumerWidget {
     final c = context.colors;
     final log = ref.watch(sleepForDayProvider(dayKey(today))).value;
     return _Card(
-      icon: LucideIcons.bed,
+      icon: Icons.bed_rounded,
       title: 'Sleep',
       onTap: () => showSleepForm(context, day: today, existing: log),
       child: Text(
@@ -165,7 +164,7 @@ class TodayWorkoutCard extends ConsumerWidget {
             ? '${planned!.routine.name} done'
             : planned!.routine.name;
     return _Card(
-      icon: LucideIcons.dumbbell,
+      icon: Icons.fitness_center_rounded,
       title: inProgress != null ? 'Workout in progress' : 'Workout planned',
       onTap: () => context.push('/track/workouts'),
       child: Text(text, style: AppText.bodyMedium.copyWith(color: c.text)),
@@ -187,7 +186,7 @@ class TodayTimersCard extends ConsumerWidget {
     return Column(children: [
       if (focus != null)
         _Card(
-          icon: LucideIcons.focus,
+          icon: Icons.center_focus_strong_rounded,
           title: focus.label.isEmpty ? 'Focusing' : 'Focusing on ${focus.label}',
           onTap: () => context.push('/track/focus'),
           child: Text('${formatClockLong(focusRemaining(focus, now))} left',
@@ -195,7 +194,7 @@ class TodayTimersCard extends ConsumerWidget {
         ),
       if (fast != null)
         _Card(
-          icon: LucideIcons.hourglass,
+          icon: Icons.hourglass_bottom_rounded,
           title: 'Fasting, goal ${fast.targetHours}h',
           onTap: () => context.push('/track/fasting'),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

@@ -2,12 +2,12 @@ import 'dart:convert';
 
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habit_tracker/core/db/app_database.dart';
-import 'package:habit_tracker/core/db/tables/food.dart';
-import 'package:habit_tracker/core/settings/settings_repository.dart';
-import 'package:habit_tracker/features/food/data/food_repository.dart';
-import 'package:habit_tracker/features/food/domain/nutrition.dart';
-import 'package:habit_tracker/features/food/domain/open_food_facts.dart';
+import 'package:selfcraft/core/db/app_database.dart';
+import 'package:selfcraft/core/db/tables/food.dart';
+import 'package:selfcraft/core/settings/settings_repository.dart';
+import 'package:selfcraft/features/food/data/food_repository.dart';
+import 'package:selfcraft/features/food/domain/nutrition.dart';
+import 'package:selfcraft/features/food/domain/open_food_facts.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 

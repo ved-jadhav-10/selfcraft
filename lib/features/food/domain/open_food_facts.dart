@@ -53,7 +53,7 @@ class OpenFoodFactsClient {
 
   final http.Client _client;
 
-  static const _headers = {'User-Agent': 'HabitTracker/1.0 (personal habit app)'};
+  static const _headers = {'User-Agent': 'Selfcraft/1.0 (self-improvement app)'};
   static const _fields = 'code,product_name,brands,nutriments';
 
   Future<List<OffProduct>> search(String query) async {

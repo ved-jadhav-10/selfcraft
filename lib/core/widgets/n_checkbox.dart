@@ -1,4 +1,3 @@
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/colors.dart';
@@ -34,7 +33,7 @@ class NCheckbox extends StatelessWidget {
               borderRadius: BorderRadius.circular(4),
               border: Border.all(color: value ? c.accent : c.muted, width: 1.5),
             ),
-            child: value ? Icon(LucideIcons.check, size: size - 6, color: Colors.white) : null,
+            child: value ? Icon(Icons.check_rounded, size: size - 6, color: Colors.white) : null,
           ),
         ),
       ),

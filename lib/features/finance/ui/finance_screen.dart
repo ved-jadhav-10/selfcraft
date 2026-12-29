@@ -1,6 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/db/app_database.dart';
@@ -41,17 +40,17 @@ class _FinanceScreenState extends ConsumerState<FinanceScreen> {
     return SubPageScaffold(
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => showTransactionForm(context, day: _offset == 0 ? today : month),
-        icon: const Icon(LucideIcons.plus),
+        icon: const Icon(Icons.add_rounded),
         label: const Text('Add'),
       ),
       children: [
         PageHeader(
           title: 'Finance',
-          icon: LucideIcons.wallet,
+          icon: Icons.account_balance_wallet_rounded,
           subtitle: 'Money in and out',
           trailing: IconButton(
             tooltip: 'Budgets',
-            icon: Icon(LucideIcons.piggyBank, size: 20, color: c.muted),
+            icon: Icon(Icons.savings_rounded, size: 20, color: c.muted),
             onPressed: () => showBudgetsSheet(context),
           ),
         ),
@@ -60,7 +59,7 @@ class _FinanceScreenState extends ConsumerState<FinanceScreen> {
           child: Row(children: [
             IconButton(
               tooltip: 'Previous month',
-              icon: Icon(LucideIcons.chevronLeft, size: 18, color: c.muted),
+              icon: Icon(Icons.chevron_left_rounded, size: 18, color: c.muted),
               onPressed: () => setState(() => _offset--),
             ),
             Expanded(
@@ -69,7 +68,7 @@ class _FinanceScreenState extends ConsumerState<FinanceScreen> {
             ),
             IconButton(
               tooltip: 'Next month',
-              icon: Icon(LucideIcons.chevronRight, size: 18, color: c.muted),
+              icon: Icon(Icons.chevron_right_rounded, size: 18, color: c.muted),
               onPressed: () => setState(() => _offset++),
             ),
           ]),
@@ -96,7 +95,7 @@ class _FinanceScreenState extends ConsumerState<FinanceScreen> {
           for (final l in lines) _BudgetRow(line: l, maxSpend: maxSpend),
         ],
         if (transactions.isEmpty)
-          const EmptyState(icon: LucideIcons.wallet, message: 'Nothing recorded this month.')
+          const EmptyState(icon: Icons.account_balance_wallet_rounded, message: 'Nothing recorded this month.')
         else ...[
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 20, 20, 4),

@@ -40,7 +40,7 @@ class WeekHabitGrid extends StatelessWidget {
                   child: Text(DateFormat('E').format(d).substring(0, 1),
                       style: AppText.small.copyWith(
                         color: isSameDay(d, today) ? c.text : c.muted,
-                        fontWeight: isSameDay(d, today) ? FontWeight.w700 : FontWeight.w400,
+                        fontWeight: isSameDay(d, today) ? FontWeight.w800 : FontWeight.w500,
                       )),
                 ),
               ),

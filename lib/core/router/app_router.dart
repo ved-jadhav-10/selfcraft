@@ -1,5 +1,4 @@
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../features/body/ui/body_screen.dart';
@@ -108,10 +107,10 @@ class _Shell extends StatelessWidget {
         onDestinationSelected: (i) =>
             shell.goBranch(i, initialLocation: i == shell.currentIndex),
         destinations: const [
-          NavigationDestination(icon: Icon(LucideIcons.sun), label: 'Today'),
-          NavigationDestination(icon: Icon(LucideIcons.calendarDays), label: 'Plan'),
-          NavigationDestination(icon: Icon(LucideIcons.layoutGrid), label: 'Track'),
-          NavigationDestination(icon: Icon(LucideIcons.chartNoAxesColumn), label: 'Insights'),
+          NavigationDestination(icon: Icon(Icons.wb_sunny_outlined), selectedIcon: Icon(Icons.wb_sunny_rounded), label: 'Today'),
+          NavigationDestination(icon: Icon(Icons.calendar_month_outlined), selectedIcon: Icon(Icons.calendar_month_rounded), label: 'Plan'),
+          NavigationDestination(icon: Icon(Icons.grid_view_outlined), selectedIcon: Icon(Icons.grid_view_rounded), label: 'Track'),
+          NavigationDestination(icon: Icon(Icons.bar_chart_outlined), selectedIcon: Icon(Icons.bar_chart_rounded), label: 'Insights'),
         ],
       ),
     );

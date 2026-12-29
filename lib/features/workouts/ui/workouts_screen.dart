@@ -1,6 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/db/app_database.dart';
@@ -49,11 +48,11 @@ class WorkoutsScreen extends ConsumerWidget {
     return SubPageScaffold(
       floatingActionButton: FloatingActionButton.extended(
         onPressed: inProgress != null ? () => _open(context, inProgress.id) : () => _start(context, ref, today),
-        icon: Icon(inProgress != null ? LucideIcons.play : LucideIcons.dumbbell),
+        icon: Icon(inProgress != null ? Icons.play_arrow_rounded : Icons.fitness_center_rounded),
         label: Text(inProgress != null ? 'Resume workout' : 'Start workout'),
       ),
       children: [
-        const PageHeader(title: 'Workouts', icon: LucideIcons.dumbbell, subtitle: 'Routines and training log'),
+        const PageHeader(title: 'Workouts', icon: Icons.fitness_center_rounded, subtitle: 'Routines and training log'),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Row(children: [
@@ -71,14 +70,14 @@ class WorkoutsScreen extends ConsumerWidget {
             Expanded(child: Text('Routines', style: AppText.h3.copyWith(color: c.text))),
             IconButton(
               tooltip: 'New routine',
-              icon: Icon(LucideIcons.plus, size: 20, color: c.text),
+              icon: Icon(Icons.add_rounded, size: 20, color: c.text),
               onPressed: () => showRoutineForm(context),
             ),
           ]),
         ),
         if (routines.isEmpty)
           const EmptyState(
-            icon: LucideIcons.listChecks,
+            icon: Icons.checklist_rounded,
             message: 'No routines yet.\nCreate one like Push, Pull or Legs.',
           ),
         for (final r in routines)
@@ -121,7 +120,7 @@ class _PlannedCard extends StatelessWidget {
           border: Border.all(color: c.border),
         ),
         child: Row(children: [
-          Icon(LucideIcons.calendarCheck, size: 20, color: c.text),
+          Icon(Icons.event_available_rounded, size: 20, color: c.text),
           const SizedBox(width: 12),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -163,7 +162,7 @@ class _RoutineRow extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
         child: Row(children: [
-          Icon(LucideIcons.dumbbell, size: 18, color: c.muted),
+          Icon(Icons.fitness_center_rounded, size: 18, color: c.muted),
           const SizedBox(width: 12),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -179,7 +178,7 @@ class _RoutineRow extends StatelessWidget {
           ),
           IconButton(
             tooltip: 'Start ${routine.routine.name}',
-            icon: Icon(LucideIcons.play, size: 18, color: onStart == null ? c.border : c.text),
+            icon: Icon(Icons.play_arrow_rounded, size: 18, color: onStart == null ? c.border : c.text),
             onPressed: onStart,
           ),
         ]),

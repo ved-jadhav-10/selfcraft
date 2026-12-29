@@ -32,7 +32,7 @@ class _AppState extends ConsumerState<App> {
     }
     if (widget.onboarding && _needsOnboarding != false) {
       return MaterialApp(
-        title: 'Habit Tracker',
+        title: 'Selfcraft',
         debugShowCheckedModeBanner: false,
         theme: lightTheme,
         darkTheme: darkTheme,
@@ -43,7 +43,7 @@ class _AppState extends ConsumerState<App> {
       );
     }
     return MaterialApp.router(
-      title: 'Habit Tracker',
+      title: 'Selfcraft',
       debugShowCheckedModeBanner: false,
       theme: lightTheme,
       darkTheme: darkTheme,

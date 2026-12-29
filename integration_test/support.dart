@@ -3,11 +3,11 @@ import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habit_tracker/app.dart';
-import 'package:habit_tracker/core/db/app_database.dart';
-import 'package:habit_tracker/core/db/providers.dart';
-import 'package:habit_tracker/core/router/app_router.dart';
-import 'package:habit_tracker/main.dart' as app;
+import 'package:selfcraft/app.dart';
+import 'package:selfcraft/core/db/app_database.dart';
+import 'package:selfcraft/core/db/providers.dart';
+import 'package:selfcraft/core/router/app_router.dart';
+import 'package:selfcraft/main.dart' as app;
 import 'package:material_ui/material_ui.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -53,7 +53,7 @@ Future<void> launch(WidgetTester tester, {bool fresh = false}) async {
 Future<void> wipeDatabase() async {
   final dir = await getApplicationDocumentsDirectory();
   for (final suffix in ['', '-wal', '-shm', '-journal']) {
-    final file = File('${dir.path}/habit_tracker.sqlite$suffix');
+    final file = File('${dir.path}/selfcraft.sqlite$suffix');
     if (file.existsSync()) await file.delete();
   }
 }

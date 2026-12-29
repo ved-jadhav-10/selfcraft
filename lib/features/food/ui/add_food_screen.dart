@@ -1,5 +1,4 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/db/app_database.dart';
@@ -141,19 +140,19 @@ class _AddFoodScreenState extends ConsumerState<AddFoodScreen> {
               onSubmitted: (_) => _searchOnline(),
               decoration: InputDecoration(
                 hintText: 'Search foods',
-                prefixIcon: Icon(LucideIcons.search, size: 18, color: c.muted),
+                prefixIcon: Icon(Icons.search_rounded, size: 18, color: c.muted),
                 suffixIcon: IconButton(
                   tooltip: 'Scan a barcode',
-                  icon: Icon(LucideIcons.scanBarcode, size: 20, color: c.text),
+                  icon: Icon(Icons.document_scanner_rounded, size: 20, color: c.text),
                   onPressed: _scan,
                 ),
               ),
             ),
           ),
-          _ActionRow(icon: LucideIcons.plus, label: 'Create a new food', onTap: _createFood),
+          _ActionRow(icon: Icons.add_rounded, label: 'Create a new food', onTap: _createFood),
           if (query.isNotEmpty)
             _ActionRow(
-              icon: LucideIcons.globe,
+              icon: Icons.public_rounded,
               label: 'Search online for "$query"',
               onTap: _searching ? null : _searchOnline,
             ),
@@ -180,7 +179,7 @@ class _AddFoodScreenState extends ConsumerState<AddFoodScreen> {
             const _Heading('Saved meals'),
             for (final m in meals)
               _FoodRow(
-                icon: LucideIcons.utensils,
+                icon: Icons.restaurant_rounded,
                 name: m.meal.name,
                 detail: '${m.items.length} items · ${whole(m.total.kcal)} kcal',
                 onTap: () => _logMeal(m),
@@ -274,7 +273,7 @@ class _FoodRow extends StatelessWidget {
               Text(detail, maxLines: 1, overflow: TextOverflow.ellipsis, style: AppText.small.copyWith(color: c.muted)),
             ]),
           ),
-          Icon(LucideIcons.plus, size: 16, color: c.muted),
+          Icon(Icons.add_rounded, size: 16, color: c.muted),
         ]),
       ),
     );

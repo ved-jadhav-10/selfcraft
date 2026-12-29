@@ -1,5 +1,4 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/db/app_database.dart';
@@ -53,7 +52,7 @@ class HabitTile extends ConsumerWidget {
                   Text(habit.name, style: AppText.bodyMedium.copyWith(color: c.text)),
                   if (streak.current > 0)
                     Row(children: [
-                      Icon(LucideIcons.flame, size: 12, color: c.muted),
+                      Icon(Icons.local_fire_department_rounded, size: 12, color: c.muted),
                       const SizedBox(width: 4),
                       Text('${streak.current} ${streak.inWeeks ? 'week' : 'day'}'
                           '${streak.current == 1 ? '' : 's'}',
@@ -98,7 +97,7 @@ class HabitTile extends ConsumerWidget {
         return Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            _StepButton(icon: LucideIcons.minus, label: 'Decrease ${habit.name}', onTap: () => set(value - step)),
+            _StepButton(icon: Icons.remove_rounded, label: 'Decrease ${habit.name}', onTap: () => set(value - step)),
             SizedBox(
               width: 76,
               child: Text(
@@ -107,7 +106,7 @@ class HabitTile extends ConsumerWidget {
                 style: AppText.mono.copyWith(color: reached ? c.accent : c.text, fontSize: 12),
               ),
             ),
-            _StepButton(icon: LucideIcons.plus, label: 'Increase ${habit.name}', onTap: () => set(value + step)),
+            _StepButton(icon: Icons.add_rounded, label: 'Increase ${habit.name}', onTap: () => set(value + step)),
           ],
         );
     }

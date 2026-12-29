@@ -1,6 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/db/app_database.dart';
@@ -125,7 +124,7 @@ class _Card extends ConsumerWidget {
               IconButton(
                 tooltip: 'Move to ${_statusLabels[next]}',
                 visualDensity: VisualDensity.compact,
-                icon: Icon(LucideIcons.arrowRight, size: 16, color: c.muted),
+                icon: Icon(Icons.arrow_forward_rounded, size: 16, color: c.muted),
                 onPressed: () => ref.read(taskRepositoryProvider).setStatus(task.id, next),
               ),
           ]),

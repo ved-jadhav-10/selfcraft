@@ -1,6 +1,5 @@
 import 'package:drift/drift.dart' show Value;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/db/app_database.dart';
@@ -259,7 +258,7 @@ class _HabitFormSheetState extends ConsumerState<HabitFormSheet> {
               Row(children: [
                 OutlinedButton.icon(
                   onPressed: _pickReminder,
-                  icon: Icon(_reminder == null ? LucideIcons.bellOff : LucideIcons.bell, size: 16, color: c.text),
+                  icon: Icon(_reminder == null ? Icons.notifications_off_rounded : Icons.notifications_rounded, size: 16, color: c.text),
                   label: Text(
                     _reminder == null ? 'No reminder' : formatMinutes(_reminder!),
                     style: AppText.bodyMedium.copyWith(color: c.text),
@@ -268,7 +267,7 @@ class _HabitFormSheetState extends ConsumerState<HabitFormSheet> {
                 if (_reminder != null)
                   IconButton(
                     tooltip: 'Remove reminder',
-                    icon: Icon(LucideIcons.x, size: 16, color: c.muted),
+                    icon: Icon(Icons.close_rounded, size: 16, color: c.muted),
                     onPressed: () => setState(() => _reminder = null),
                   ),
               ]),

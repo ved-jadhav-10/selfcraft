@@ -1,4 +1,4 @@
-package com.dailyos.habit_tracker
+package com.dailyos.selfcraft
 
 import android.appwidget.AppWidgetManager
 import android.content.Context

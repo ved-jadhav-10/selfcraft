@@ -1,11 +1,11 @@
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habit_tracker/app.dart';
-import 'package:habit_tracker/core/db/app_database.dart';
-import 'package:habit_tracker/core/db/providers.dart';
-import 'package:habit_tracker/core/utils/today_provider.dart';
-import 'package:habit_tracker/features/habits/data/habit_repository.dart';
+import 'package:selfcraft/app.dart';
+import 'package:selfcraft/core/db/app_database.dart';
+import 'package:selfcraft/core/db/providers.dart';
+import 'package:selfcraft/core/utils/today_provider.dart';
+import 'package:selfcraft/features/habits/data/habit_repository.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {

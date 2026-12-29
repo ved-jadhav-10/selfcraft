@@ -1,5 +1,4 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/db/providers.dart';
@@ -41,7 +40,7 @@ class SettingsScreen extends ConsumerWidget {
 
     return SubPageScaffold(
       children: [
-        const PageHeader(title: 'Settings', icon: LucideIcons.settings),
+        const PageHeader(title: 'Settings', icon: Icons.settings_rounded),
         _section(context, 'Appearance'),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -114,7 +113,7 @@ class SettingsScreen extends ConsumerWidget {
             if (checkIn != null)
               IconButton(
                 tooltip: 'Turn off check-in',
-                icon: Icon(LucideIcons.x, size: 16, color: c.muted),
+                icon: Icon(Icons.close_rounded, size: 16, color: c.muted),
                 onPressed: () => settings.remove('checkin_minutes'),
               )
             else
@@ -143,20 +142,20 @@ class SettingsScreen extends ConsumerWidget {
         ),
         _action(
           context,
-          icon: LucideIcons.share,
+          icon: Icons.share_rounded,
           label: 'Export backup',
           onTap: () => _export(context, ref),
         ),
         _action(
           context,
-          icon: LucideIcons.upload,
+          icon: Icons.file_upload_rounded,
           label: 'Restore from backup',
           onTap: () => _restore(context, ref),
         ),
         _section(context, 'About'),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Text('Habit Tracker. Made to stay simple.', style: AppText.small.copyWith(color: c.muted)),
+          child: Text('Selfcraft. Build a better you, one day at a time.', style: AppText.small.copyWith(color: c.muted)),
         ),
       ],
     );

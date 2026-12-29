@@ -1,11 +1,11 @@
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habit_tracker/core/db/app_database.dart';
-import 'package:habit_tracker/core/db/tables/life.dart';
-import 'package:habit_tracker/features/finance/data/finance_repository.dart';
-import 'package:habit_tracker/features/finance/domain/finance_logic.dart';
-import 'package:habit_tracker/features/goals/data/goal_repository.dart';
-import 'package:habit_tracker/features/reading/data/reading_repository.dart';
+import 'package:selfcraft/core/db/app_database.dart';
+import 'package:selfcraft/core/db/tables/life.dart';
+import 'package:selfcraft/features/finance/data/finance_repository.dart';
+import 'package:selfcraft/features/finance/domain/finance_logic.dart';
+import 'package:selfcraft/features/goals/data/goal_repository.dart';
+import 'package:selfcraft/features/reading/data/reading_repository.dart';
 
 void main() {
   late AppDatabase db;

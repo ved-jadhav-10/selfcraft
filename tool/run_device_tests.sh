@@ -7,7 +7,7 @@
 # again explicitly, and a background loop keeps granting it in case the test runner reinstalls.
 set -uo pipefail
 
-PKG=com.dailyos.habit_tracker
+PKG=com.dailyos.selfcraft
 OUT=build/device-artifacts
 APK=build/app/outputs/flutter-apk/app-debug.apk
 mkdir -p "$OUT"

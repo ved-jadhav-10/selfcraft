@@ -1,5 +1,4 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/settings/providers.dart';
@@ -87,14 +86,14 @@ class _WeeklyReviewCardState extends ConsumerState<WeeklyReviewCard> {
             child: Padding(
               padding: const EdgeInsets.all(14),
               child: Row(children: [
-                Icon(LucideIcons.notebookPen, size: 18, color: c.text),
+                Icon(Icons.edit_note_rounded, size: 18, color: c.text),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text('Weekly review', style: AppText.bodyMedium.copyWith(color: c.text)),
                 ),
                 Text(answered ? 'Written' : 'Not yet', style: AppText.small.copyWith(color: c.muted)),
                 const SizedBox(width: 8),
-                Icon(_open ? LucideIcons.chevronUp : LucideIcons.chevronDown,
+                Icon(_open ? Icons.keyboard_arrow_up_rounded : Icons.keyboard_arrow_down_rounded,
                     semanticLabel: _open ? 'Expanded' : 'Collapsed', size: 16, color: c.muted),
               ]),
             ),

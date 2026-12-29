@@ -1,7 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/db/app_database.dart';
@@ -47,7 +46,7 @@ class TodayScreen extends ConsumerWidget {
       floatingActionButton: FloatingActionButton(
         tooltip: 'Add',
         onPressed: () => showQuickAdd(context),
-        child: const Icon(LucideIcons.plus),
+        child: const Icon(Icons.add_rounded),
       ),
       body: SafeArea(
         child: ListView(
@@ -55,11 +54,11 @@ class TodayScreen extends ConsumerWidget {
           children: [
             PageHeader(
               title: 'Today',
-              icon: LucideIcons.sun,
+              icon: Icons.wb_sunny_rounded,
               subtitle: DateFormat('EEEE, d MMMM').format(today),
               trailing: IconButton(
                 tooltip: 'Settings',
-                icon: Icon(LucideIcons.settings, size: 20, color: context.colors.muted),
+                icon: Icon(Icons.settings_rounded, size: 20, color: context.colors.muted),
                 onPressed: () => context.push('/settings'),
               ),
             ),
@@ -74,7 +73,7 @@ class TodayScreen extends ConsumerWidget {
               title: 'Habits',
               trailing: _AddButton(label: 'Add habit', onTap: () => showHabitForm(context)),
               child: habits.isEmpty
-                  ? const EmptyState(icon: LucideIcons.circleCheck, message: 'No habits for today.\nTap + to add one.')
+                  ? const EmptyState(icon: Icons.check_circle_rounded, message: 'No habits for today.\nTap + to add one.')
                   : Column(
                       children: [
                         for (final h in habits)
@@ -147,7 +146,7 @@ class _AddButton extends StatelessWidget {
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.all(6),
-          child: Icon(LucideIcons.plus, size: 18, color: context.colors.muted),
+          child: Icon(Icons.add_rounded, size: 18, color: context.colors.muted),
         ),
       ),
     );

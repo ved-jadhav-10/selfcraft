@@ -1,5 +1,4 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/db/app_database.dart';
@@ -125,7 +124,7 @@ class _RoutineFormSheetState extends ConsumerState<RoutineFormSheet> {
                 ),
               TextButton.icon(
                 onPressed: _addExercise,
-                icon: Icon(LucideIcons.plus, size: 16, color: c.text),
+                icon: Icon(Icons.add_rounded, size: 16, color: c.text),
                 label: Text('Add exercise', style: AppText.bodyMedium.copyWith(color: c.text)),
               ),
               const SizedBox(height: 12),
@@ -133,7 +132,7 @@ class _RoutineFormSheetState extends ConsumerState<RoutineFormSheet> {
                 if (widget.existing != null)
                   TextButton.icon(
                     onPressed: _delete,
-                    icon: Icon(LucideIcons.trash2, size: 16, color: c.tag(TagColor.red).foreground),
+                    icon: Icon(Icons.delete_rounded, size: 16, color: c.tag(TagColor.red).foreground),
                     label: Text('Delete',
                         style: AppText.bodyMedium.copyWith(color: c.tag(TagColor.red).foreground)),
                   ),
@@ -195,7 +194,7 @@ class _ExerciseRow extends StatelessWidget {
         ),
         IconButton(
           tooltip: 'Remove ${draft.exercise.name}',
-          icon: Icon(LucideIcons.x, size: 16, color: c.muted),
+          icon: Icon(Icons.close_rounded, size: 16, color: c.muted),
           onPressed: onRemove,
         ),
       ]),
@@ -218,7 +217,7 @@ class _Stepper extends StatelessWidget {
         child: Semantics(
           label: 'Fewer $label',
           button: true,
-          child: Padding(padding: const EdgeInsets.all(4), child: Icon(LucideIcons.minus, size: 14, color: c.muted)),
+          child: Padding(padding: const EdgeInsets.all(4), child: Icon(Icons.remove_rounded, size: 14, color: c.muted)),
         ),
       ),
       Text('$value $label', style: AppText.small.copyWith(color: c.text)),
@@ -227,7 +226,7 @@ class _Stepper extends StatelessWidget {
         child: Semantics(
           label: 'More $label',
           button: true,
-          child: Padding(padding: const EdgeInsets.all(4), child: Icon(LucideIcons.plus, size: 14, color: c.muted)),
+          child: Padding(padding: const EdgeInsets.all(4), child: Icon(Icons.add_rounded, size: 14, color: c.muted)),
         ),
       ),
     ]);

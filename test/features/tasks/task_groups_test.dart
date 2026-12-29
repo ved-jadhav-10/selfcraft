@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habit_tracker/core/db/app_database.dart';
-import 'package:habit_tracker/core/db/tables/tasks.dart';
-import 'package:habit_tracker/features/tasks/domain/task_groups.dart';
+import 'package:selfcraft/core/db/app_database.dart';
+import 'package:selfcraft/core/db/tables/tasks.dart';
+import 'package:selfcraft/features/tasks/domain/task_groups.dart';
 
 Task _task(String title, {String? day, TaskStatus status = TaskStatus.todo, DateTime? completed}) {
   final at = DateTime(2026, 12, 1).toUtc();

@@ -1,11 +1,11 @@
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:habit_tracker/core/db/app_database.dart';
-import 'package:habit_tracker/core/utils/clock.dart';
-import 'package:habit_tracker/features/fasting/data/fasting_repository.dart';
-import 'package:habit_tracker/features/fasting/domain/fasting_logic.dart';
-import 'package:habit_tracker/features/focus/data/focus_repository.dart';
-import 'package:habit_tracker/features/focus/domain/focus_logic.dart';
+import 'package:selfcraft/core/db/app_database.dart';
+import 'package:selfcraft/core/utils/clock.dart';
+import 'package:selfcraft/features/fasting/data/fasting_repository.dart';
+import 'package:selfcraft/features/fasting/domain/fasting_logic.dart';
+import 'package:selfcraft/features/focus/data/focus_repository.dart';
+import 'package:selfcraft/features/focus/domain/focus_logic.dart';
 
 final _at = DateTime(2026, 11, 1).toUtc();
 

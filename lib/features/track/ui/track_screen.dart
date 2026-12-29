@@ -1,6 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/settings/app_settings.dart';
@@ -19,7 +18,7 @@ class TrackScreen extends ConsumerWidget {
     return SafeArea(
       child: ListView(
         children: [
-          const PageHeader(title: 'Track', icon: LucideIcons.layoutGrid),
+          const PageHeader(title: 'Track', icon: Icons.grid_view_rounded),
           for (final m in trackModules.where((m) => !hidden.contains(m.id)))
             InkWell(
               onTap: () => context.push(m.route),
@@ -37,7 +36,7 @@ class TrackScreen extends ConsumerWidget {
                       ],
                     ),
                   ),
-                  Icon(LucideIcons.chevronRight, size: 16, color: c.muted),
+                  Icon(Icons.chevron_right_rounded, size: 16, color: c.muted),
                 ]),
               ),
             ),
