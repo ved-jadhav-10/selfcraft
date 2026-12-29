@@ -27,17 +27,20 @@ double segment(double px, double py, double ax, double ay, double bx, double by)
   return math.sqrt(x * x + y * y);
 }
 
-/// A ticked checkbox: rounded-square outline with a check inside, [box] wide, centred at (cx, cy).
+/// The staircase from the Material "stairs" icon, centre line on its 24-unit grid.
+const stairs = [(7.0, 17.0), (9.42, 17.0), (9.42, 13.67), (12.0, 13.67), (12.0, 10.33), (14.58, 10.33), (14.58, 7.0), (17.0, 7.0)];
+const stairsStroke = 1.7;
+
+/// Whether (px, py) is on the staircase drawn [box] wide, centred at (cx, cy).
 bool glyph(double px, double py, double cx, double cy, double box) {
-  final stroke = box * 0.11;
-  final half = box / 2 - stroke / 2;
-  if (roundedSquare(px, py, cx, cy, half, box * 0.2).abs() <= stroke / 2) return true;
-  final x0 = cx - box / 2, y0 = cy - box / 2;
-  final a = (x0 + box * 0.28, y0 + box * 0.52);
-  final b = (x0 + box * 0.44, y0 + box * 0.67);
-  final c = (x0 + box * 0.73, y0 + box * 0.35);
-  final d = math.min(segment(px, py, a.$1, a.$2, b.$1, b.$2), segment(px, py, b.$1, b.$2, c.$1, c.$2));
-  return d <= stroke * 0.55;
+  final unit = box / (10 + stairsStroke);
+  final x = (px - cx) / unit + 12, y = (py - cy) / unit + 12;
+  for (var i = 1; i < stairs.length; i++) {
+    final (ax, ay) = stairs[i - 1];
+    final (bx, by) = stairs[i];
+    if (segment(x, y, ax, ay, bx, by) <= stairsStroke / 2) return true;
+  }
+  return false;
 }
 
 /// Renders [size]x[size] with 4x4 supersampling. [paint] returns the colour at a point.
@@ -80,7 +83,7 @@ void save(String name, img.Image image) {
 }
 
 void main() {
-  save('icon.png', icon(1024, 0.5, ink));
+  save('icon.png', icon(1024, 0.54, ink));
   save('splash.png', badge(768, 0.6, white, ink));
   save('splash_dark.png', badge(768, 0.6, darkBg, darkBadge));
   save('splash_android12.png', badge(1152, 0.47, white, ink));
