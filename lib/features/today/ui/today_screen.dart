@@ -22,6 +22,7 @@ import 'quick_add_sheet.dart';
 import 'today_cards.dart';
 import '../../tasks/ui/plan_my_day_sheet.dart';
 import '../../tasks/ui/quick_add_task.dart';
+import '../../tasks/ui/task_detail_sheet.dart';
 import '../../tasks/ui/task_tile.dart';
 
 class TodayScreen extends ConsumerWidget {
@@ -54,7 +55,7 @@ class TodayScreen extends ConsumerWidget {
           children: [
             PageHeader(
               title: 'Today',
-              icon: Icons.wb_sunny_rounded,
+              icon: Icons.stairs_rounded,
               subtitle: DateFormat('EEEE, d MMMM').format(today),
               trailing: IconButton(
                 tooltip: 'Settings',
@@ -91,7 +92,7 @@ class TodayScreen extends ConsumerWidget {
               trailing: const PlanMyDayButton(),
               child: Column(
                 children: [
-                  for (final t in tasks) TaskTile(task: t, today: today),
+                  for (final t in tasks) TaskTile(task: t, today: today, onTap: () => showTaskDetail(context, t)),
                   QuickAddTask(day: key),
                 ],
               ),

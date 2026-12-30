@@ -12,6 +12,7 @@ import '../../../core/utils/today_provider.dart';
 import '../../../core/widgets/n_checkbox.dart';
 import '../../../core/widgets/tag_chip.dart';
 import '../providers.dart';
+import 'clear_tasks.dart';
 
 const priorityLabels = ['None', 'Low', 'Medium', 'High'];
 const priorityColors = [TagColor.gray, TagColor.blue, TagColor.orange, TagColor.red];
@@ -106,10 +107,23 @@ class TaskTile extends ConsumerWidget {
         );
 
     void toggleDone() => repo.setStatus(task.id, done ? TaskStatus.todo : TaskStatus.done);
-    void toTomorrow() => repo.schedule(task.id, dayKey(todayDate.add(const Duration(days: 1))));
-    void toSomeday() => repo.schedule(task.id, null);
+    final day = task.day;
+    final tomorrow = dayKey(DateTime(todayDate.year, todayDate.month, todayDate.day + 1));
+    void delete() => clearTasks(context, repo, [task]);
 
-    // Swipe right to complete; swipe left to push it to tomorrow or the backlog.
+    // The two most useful places to move it, leaving out where it already is.
+    final moves = done
+        ? const <(String, IconData, TagColor, VoidCallback)>[]
+        : [
+            if (day != dayKey(todayDate))
+              ('Today', Icons.today_rounded, TagColor.blue, () => repo.schedule(task.id, dayKey(todayDate))),
+            if (day != tomorrow)
+              ('Tomorrow', Icons.event_repeat_rounded, TagColor.blue, () => repo.schedule(task.id, tomorrow)),
+            if (day != null)
+              ('Someday', Icons.inbox_rounded, TagColor.gray, () => repo.schedule(task.id, null)),
+          ].take(2).toList();
+
+    // Swipe right to complete; swipe left to move or delete it.
     // Screen readers cannot swipe rows, so the same actions are offered as custom actions.
     return Slidable(
       key: ValueKey(task.id),
@@ -120,23 +134,20 @@ class TaskTile extends ConsumerWidget {
           action(done ? 'Undo' : 'Done', done ? Icons.undo_rounded : Icons.check_rounded, TagColor.green, toggleDone),
         ],
       ),
-      endActionPane: done
-          ? null
-          : ActionPane(
-              motion: const DrawerMotion(),
-              extentRatio: 0.5,
-              children: [
-                action('Tomorrow', Icons.event_repeat_rounded, TagColor.blue, toTomorrow),
-                action('Someday', Icons.inbox_rounded, TagColor.gray, toSomeday),
-              ],
-            ),
+      endActionPane: ActionPane(
+        motion: const DrawerMotion(),
+        extentRatio: 0.25 * (moves.length + 1),
+        children: [
+          for (final (label, icon, color, onPressed) in moves) action(label, icon, color, onPressed),
+          action('Delete', Icons.delete_rounded, TagColor.red, delete),
+        ],
+      ),
       child: Semantics(
         customSemanticsActions: {
           CustomSemanticsAction(label: done ? 'Mark not done' : 'Mark done'): toggleDone,
-          if (!done) ...{
-            const CustomSemanticsAction(label: 'Move to tomorrow'): toTomorrow,
-            const CustomSemanticsAction(label: 'Move to someday'): toSomeday,
-          },
+          for (final (label, _, _, onPressed) in moves)
+            CustomSemanticsAction(label: 'Move to ${label.toLowerCase()}'): onPressed,
+          const CustomSemanticsAction(label: 'Delete task'): delete,
         },
         child: tile,
       ),

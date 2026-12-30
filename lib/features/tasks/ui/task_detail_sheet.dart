@@ -8,8 +8,10 @@ import '../../../core/theme/typography.dart';
 import '../../../core/utils/dates.dart';
 import '../../../core/utils/today_provider.dart';
 import '../../../core/widgets/choice_chips.dart';
+import '../../../core/widgets/inline_add_field.dart';
 import '../../../core/widgets/n_checkbox.dart';
 import '../providers.dart';
+import 'clear_tasks.dart';
 import 'task_tile.dart' show priorityLabels;
 
 Future<void> showTaskDetail(BuildContext context, Task task) {
@@ -74,6 +76,8 @@ class _TaskDetailSheetState extends ConsumerState<TaskDetailSheet> {
   Future<void> _save() async {
     final title = _title.text.trim();
     if (title.isEmpty) return;
+    // A subtask that was typed but not added yet still counts.
+    await _addSubtask(_newSubtask.text);
     await ref.read(taskRepositoryProvider).update(
           widget.task.id,
           TasksCompanion(
@@ -87,7 +91,7 @@ class _TaskDetailSheetState extends ConsumerState<TaskDetailSheet> {
   }
 
   Future<void> _delete() async {
-    await ref.read(taskRepositoryProvider).delete(widget.task.id);
+    await clearTasks(context, ref.read(taskRepositoryProvider), [widget.task]);
     if (mounted) Navigator.pop(context);
   }
 
@@ -177,21 +181,12 @@ class _TaskDetailSheetState extends ConsumerState<TaskDetailSheet> {
                     onPressed: () => repo.deleteSubtask(s.id),
                   ),
                 ]),
-              Row(children: [
-                Padding(
-                  padding: const EdgeInsets.all(6),
-                  child: Icon(Icons.add_rounded, size: 16, color: c.muted),
-                ),
-                Expanded(
-                  child: TextField(
-                    controller: _newSubtask,
-                    textCapitalization: TextCapitalization.sentences,
-                    textInputAction: TextInputAction.done,
-                    decoration: const InputDecoration(hintText: 'Add a subtask'),
-                    onSubmitted: _addSubtask,
-                  ),
-                ),
-              ]),
+              InlineAddField(
+                hint: 'Add a subtask',
+                controller: _newSubtask,
+                padding: EdgeInsets.zero,
+                onAdd: _addSubtask,
+              ),
               const SizedBox(height: 20),
               Row(children: [
                 TextButton.icon(

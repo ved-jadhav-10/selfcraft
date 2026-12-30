@@ -50,7 +50,7 @@ final insightsProvider = Provider.family<PeriodInsights, PeriodKey>((ref, key) {
     habits: ref.watch(activeHabitsProvider).value ?? const [],
     values: values,
     allValues: values,
-    tasks: ref.watch(allTasksProvider).value ?? const [],
+    tasks: ref.watch(finishedTasksProvider).value ?? const [],
     sleep: ref.watch(recentSleepProvider).value ?? const [],
     moods: ref.watch(recentMoodProvider).value ?? const [],
     food: ref.watch(_foodRangeProvider(key)).value ?? const [],

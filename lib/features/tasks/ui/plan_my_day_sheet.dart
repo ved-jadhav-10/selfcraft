@@ -7,6 +7,7 @@ import '../../../core/theme/typography.dart';
 import '../../../core/utils/dates.dart';
 import '../../../core/utils/today_provider.dart';
 import '../../../core/widgets/empty_state.dart';
+import '../../../core/widgets/inline_add_field.dart';
 import '../../../core/widgets/n_checkbox.dart';
 import '../domain/task_groups.dart';
 import '../providers.dart';
@@ -27,6 +28,19 @@ class _PlanMyDaySheet extends ConsumerStatefulWidget {
 
 class _PlanMyDaySheetState extends ConsumerState<_PlanMyDaySheet> {
   final Set<String> _picked = {};
+  final _newTask = TextEditingController();
+
+  @override
+  void dispose() {
+    _newTask.dispose();
+    super.dispose();
+  }
+
+  /// New tasks go to the backlog already picked, so the button adds them to today.
+  Future<void> _create(String title) async {
+    final task = await ref.read(taskRepositoryProvider).create(title: title);
+    if (mounted) setState(() => _picked.add(task.id));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -37,14 +51,19 @@ class _PlanMyDaySheetState extends ConsumerState<_PlanMyDaySheet> {
 
     Future<void> add() async {
       final repo = ref.read(taskRepositoryProvider);
+      // A task that was typed but not added yet still counts.
+      final typed = _newTask.text.trim();
+      if (typed.isNotEmpty) await repo.create(title: typed, day: dayKey(today));
       for (final id in _picked) {
         await repo.schedule(id, dayKey(today));
       }
       if (context.mounted) Navigator.pop(context);
     }
 
-    return SafeArea(
-      child: ConstrainedBox(
+    return Padding(
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+      child: SafeArea(
+          child: ConstrainedBox(
         constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.8),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
           Padding(
@@ -56,8 +75,13 @@ class _PlanMyDaySheetState extends ConsumerState<_PlanMyDaySheet> {
             child: Text('Pick what you will do today from your backlog.',
                 style: AppText.small.copyWith(color: c.muted)),
           ),
+          InlineAddField(hint: 'Add a new task', controller: _newTask, onAdd: _create),
           if (candidates.isEmpty)
-            const EmptyState(icon: Icons.inbox_rounded, message: 'Nothing in the backlog.\nAdd tasks to Someday first.')
+            const Flexible(
+              child: SingleChildScrollView(
+                child: EmptyState(icon: Icons.inbox_rounded, message: 'Your backlog is empty.\nAdd a new task above.'),
+              ),
+            )
           else
             Flexible(
               child: ListView(shrinkWrap: true, children: [
@@ -84,20 +108,26 @@ class _PlanMyDaySheetState extends ConsumerState<_PlanMyDaySheet> {
             padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
             child: SizedBox(
               width: double.infinity,
-              child: FilledButton(
-                style: FilledButton.styleFrom(
+              child: ListenableBuilder(
+                listenable: _newTask,
+                builder: (context, _) {
+                  final count = _picked.length + (_newTask.text.trim().isEmpty ? 0 : 1);
+                  return FilledButton(
+                    style: FilledButton.styleFrom(
                   backgroundColor: c.text,
                   foregroundColor: c.background,
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
-                ),
-                onPressed: _picked.isEmpty ? null : add,
-                child: Text(_picked.isEmpty ? 'Pick some tasks' : 'Add ${_picked.length} to today'),
+                    ),
+                    onPressed: count == 0 ? null : add,
+                    child: Text(count == 0 ? 'Pick some tasks' : 'Add $count to today'),
+                  );
+                },
               ),
             ),
           ),
         ]),
-      ),
+      )),
     );
   }
 }

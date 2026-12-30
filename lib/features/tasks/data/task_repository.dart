@@ -3,6 +3,7 @@ import 'package:drift/drift.dart';
 import '../../../core/db/app_database.dart';
 import '../../../core/db/tables/common.dart';
 import '../../../core/db/tables/tasks.dart';
+import '../../../core/utils/dates.dart';
 
 class TaskRepository {
   TaskRepository(this._db);
@@ -20,15 +21,24 @@ class TaskRepository {
     return q.watch();
   }
 
-  /// Tasks planned for the day, plus unfinished ones from earlier days that
-  /// roll over. Done tasks from earlier days are left out.
+  /// Every finished task, cleared ones included, so clearing the list keeps your statistics.
+  Stream<List<Task>> watchFinished() =>
+      (_db.select(_db.tasks)..where((t) => t.status.equals(TaskStatus.done.name))).watch();
+
+  /// Tasks planned for the day, plus ones from earlier days that roll over: unfinished,
+  /// or finished on this day.
   Stream<List<Task>> watchForDay(String day) {
+    final start = parseDay(day);
+    final end = DateTime(start.year, start.month, start.day + 1);
     final q = _db.select(_db.tasks)
       ..where((t) =>
           t.deletedAt.isNull() &
           t.day.isNotNull() &
           (t.day.equals(day) |
-              (t.day.isSmallerThanValue(day) & t.status.equals(TaskStatus.done.name).not())))
+              (t.day.isSmallerThanValue(day) &
+                  (t.status.equals(TaskStatus.done.name).not() |
+                      (t.completedAt.isBiggerOrEqualValue(start.toUtc()) &
+                          t.completedAt.isSmallerThanValue(end.toUtc()))))))
       ..orderBy([
         (t) => OrderingTerm.asc(t.startMinutes),
         (t) => OrderingTerm.desc(t.priority),
@@ -82,6 +92,15 @@ class TaskRepository {
   Future<void> schedule(String id, String? day) => update(id, TasksCompanion(day: Value(day)));
 
   Future<void> delete(String id) => update(id, TasksCompanion(deletedAt: Value(utcNow())));
+
+  /// Removes several tasks at once; [restore] brings them back.
+  Future<void> clear(List<String> ids) => _setDeleted(ids, utcNow());
+
+  Future<void> restore(List<String> ids) => _setDeleted(ids, null);
+
+  Future<void> _setDeleted(List<String> ids, DateTime? at) =>
+      (_db.update(_db.tasks)..where((t) => t.id.isIn(ids)))
+          .write(TasksCompanion(deletedAt: Value(at), updatedAt: Value(utcNow())));
 
   // Subtasks
 

@@ -124,6 +124,24 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     await tester.runAsync(() => Future.delayed(const Duration(milliseconds: 20)));
   });
+
+  testWidgets('tapping a task on Today opens it', (tester) async {
+    tester.view.physicalSize = const Size(800, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.runAsync(() => _Seed.habitAndTask(db));
+    await pumpToday(tester);
+    await tester.runAsync(() => Future.delayed(const Duration(milliseconds: 50)));
+    await tester.pump();
+
+    await tester.tap(find.text('Call mum'));
+    await tester.pumpAndSettle();
+    expect(find.text('SUBTASKS'), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(milliseconds: 1));
+    await tester.runAsync(() => Future.delayed(const Duration(milliseconds: 20)));
+  });
 }
 
 class _Seed {

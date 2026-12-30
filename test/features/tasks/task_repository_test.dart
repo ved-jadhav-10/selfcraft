@@ -2,6 +2,7 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:selfcraft/core/db/app_database.dart';
 import 'package:selfcraft/core/db/tables/tasks.dart';
+import 'package:selfcraft/core/utils/dates.dart';
 import 'package:selfcraft/features/tasks/data/task_repository.dart';
 
 void main() {
@@ -64,5 +65,25 @@ void main() {
     await repo.deleteSubtask(subs.last.id);
     subs = await repo.watchSubtasks(t.id).first;
     expect(subs.single.done, isTrue);
+  });
+
+  test('a carried-over task finished today stays on today', () async {
+    final now = DateTime.now();
+    final t = await repo.create(title: 'missed', day: dayKey(DateTime(now.year, now.month, now.day - 1)));
+    await repo.setStatus(t.id, TaskStatus.done);
+
+    expect(await repo.watchForDay(dayKey(now)).first, hasLength(1));
+    expect(await repo.watchForDay(dayKey(DateTime(now.year, now.month, now.day + 1))).first, isEmpty);
+  });
+
+  test('cleared tasks leave the list but still count as finished', () async {
+    final t = await repo.create(title: 'a');
+    await repo.setStatus(t.id, TaskStatus.done);
+    await repo.clear([t.id]);
+    expect(await repo.watchAll().first, isEmpty);
+    expect(await repo.watchFinished().first, hasLength(1));
+
+    await repo.restore([t.id]);
+    expect(await repo.watchAll().first, hasLength(1));
   });
 }

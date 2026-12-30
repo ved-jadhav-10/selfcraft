@@ -37,7 +37,12 @@ TaskGroups groupTasks(List<Task> tasks, DateTime today) {
     }
   }
 
-  int byDay(Task a, Task b) => a.day!.compareTo(b.day!);
+  // Most important first, then in the order they were added.
+  int byPriority(Task a, Task b) =>
+      a.priority != b.priority ? b.priority.compareTo(a.priority) : a.sortOrder.compareTo(b.sortOrder);
+  int byDay(Task a, Task b) => a.day != b.day ? a.day!.compareTo(b.day!) : byPriority(a, b);
+  now.sort(byPriority);
+  someday.sort(byPriority);
   overdue.sort(byDay);
   upcoming.sort(byDay);
   done.sort((a, b) => (b.completedAt ?? b.updatedAt).compareTo(a.completedAt ?? a.updatedAt));

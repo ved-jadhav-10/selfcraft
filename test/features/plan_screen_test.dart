@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:selfcraft/core/db/app_database.dart';
 import 'package:selfcraft/core/db/providers.dart';
+import 'package:selfcraft/core/db/tables/tasks.dart';
 import 'package:selfcraft/core/theme/app_theme.dart';
 import 'package:selfcraft/core/utils/today_provider.dart';
 import 'package:selfcraft/features/plan/ui/plan_screen.dart';
@@ -158,6 +159,117 @@ void main() {
 
     final tasks = (await tester.runAsync(() => repo.watchAll().first))!;
     expect(tasks.map((t) => t.status.name).toSet(), {'doing', 'done'});
+    await finish(tester);
+  });
+
+  Future<List<Task>> all(WidgetTester tester) async => (await tester.runAsync(() => repo.watchAll().first))!;
+
+  void tallScreen(WidgetTester tester) {
+    tester.view.physicalSize = const Size(800, 2000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+  }
+
+  testWidgets('the Add button and the + both add the typed task', (tester) async {
+    tallScreen(tester);
+    await pumpPlan(tester);
+
+    await tester.enterText(find.widgetWithText(TextField, 'Add to backlog'), 'Learn guitar');
+    await tester.pump();
+    await tester.tap(find.text('Add'));
+    await settle(tester);
+    expect(find.text('Learn guitar'), findsOneWidget);
+
+    await tester.enterText(find.widgetWithText(TextField, 'Add a task'), 'Gym bag');
+    await tester.pump();
+    await tester.tap(find.byTooltip('Add a task'));
+    await settle(tester);
+
+    expect({for (final t in await all(tester)) t.title: t.day}, {'Learn guitar': null, 'Gym bag': '2026-12-02'});
+    await finish(tester);
+  });
+
+  testWidgets('plan my day adds new tasks to today, even ones not confirmed yet', (tester) async {
+    tallScreen(tester);
+    await pumpPlan(tester);
+    await tester.tap(find.text('Plan my day'));
+    await settle(tester);
+    final sheet = find.byType(BottomSheet);
+    final empty = find.descendant(of: sheet, matching: find.textContaining('backlog is empty'));
+    expect(tester.getCenter(empty).dx, closeTo(tester.getCenter(sheet).dx, 1));
+
+    final field = find.widgetWithText(TextField, 'Add a new task');
+    await tester.enterText(field, 'Gym bag');
+    await tester.pump();
+    await tester.tap(find.descendant(of: sheet, matching: find.text('Add')));
+    await settle(tester);
+    expect(find.text('Add 1 to today'), findsOneWidget);
+
+    await tester.enterText(find.descendant(of: sheet, matching: find.byType(TextField)), 'Call mum');
+    await tester.pump();
+    await tester.tap(find.text('Add 2 to today'));
+    await settle(tester);
+
+    expect({for (final t in await all(tester)) t.title: t.day}, {'Gym bag': '2026-12-02', 'Call mum': '2026-12-02'});
+    await finish(tester);
+  });
+
+  testWidgets('clearing done tasks can be undone', (tester) async {
+    tallScreen(tester);
+    await tester.runAsync(() async {
+      for (final title in ['One', 'Two']) {
+        await repo.setStatus((await repo.create(title: title)).id, TaskStatus.done);
+      }
+      await repo.create(title: 'Keep me');
+    });
+    await pumpPlan(tester);
+
+    await tester.tap(find.text('Clear'));
+    await settle(tester);
+    expect((await all(tester)).map((t) => t.title), ['Keep me']);
+
+    await tester.tap(find.text('Undo'));
+    await settle(tester);
+    expect(await all(tester), hasLength(3));
+    await finish(tester);
+  });
+
+  testWidgets('clearing everything asks first', (tester) async {
+    tallScreen(tester);
+    await tester.runAsync(() async {
+      await repo.create(title: 'Learn guitar');
+      await repo.create(title: 'Gym bag', day: '2026-12-02');
+    });
+    await pumpPlan(tester);
+
+    for (final (answer, left) in [('Cancel', 2), ('Clear all', 0)]) {
+      await tester.tap(find.byTooltip('Clear tasks'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Clear all tasks (2)'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(answer));
+      await settle(tester);
+      expect(await all(tester), hasLength(left));
+    }
+    await finish(tester);
+  });
+
+  testWidgets('a backlog task can be swiped to today or deleted', (tester) async {
+    tallScreen(tester);
+    await tester.runAsync(() => repo.create(title: 'Learn guitar'));
+    await pumpPlan(tester);
+
+    await tester.drag(find.text('Learn guitar'), const Offset(-700, 0));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Today').last);
+    await settle(tester);
+    expect((await all(tester)).single.day, '2026-12-02');
+
+    await tester.drag(find.text('Learn guitar'), const Offset(-700, 0));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Delete'));
+    await settle(tester);
+    expect(await all(tester), isEmpty);
     await finish(tester);
   });
 }

@@ -12,7 +12,9 @@ class EmptyState extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    return Padding(
+    // Fills the width, so it is centred whatever the parent aligns to.
+    return Container(
+      width: double.infinity,
       padding: const EdgeInsets.all(32),
       child: Column(
         mainAxisSize: MainAxisSize.min,

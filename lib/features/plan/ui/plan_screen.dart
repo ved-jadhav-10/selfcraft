@@ -14,6 +14,7 @@ import '../../../core/widgets/toggle_section.dart';
 import '../../schedule/ui/schedule_view.dart';
 import '../../tasks/domain/task_groups.dart';
 import '../../tasks/providers.dart';
+import '../../tasks/ui/clear_tasks.dart';
 import '../../tasks/ui/plan_my_day_sheet.dart';
 import '../../tasks/ui/quick_add_task.dart';
 import '../../tasks/ui/task_board.dart';
@@ -52,16 +53,26 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
       child: ListView(
         padding: const EdgeInsets.only(bottom: 32),
         children: [
-          const PageHeader(title: 'Plan', icon: Icons.calendar_month_rounded, subtitle: 'Tasks, to-dos and schedule'),
+          PageHeader(
+            title: 'Plan',
+            icon: Icons.calendar_month_rounded,
+            subtitle: 'Tasks, to-dos and schedule',
+            trailing: ClearTasksMenu(tasks: tasks, groups: groups),
+          ),
           _PlanSwitch(view: _view, onChanged: (v) => setState(() => _view = v)),
           if (_view == _PlanView.schedule)
             const ScheduleView()
           else if (_view == _PlanView.board)
-            const TaskBoard()
+            ...[QuickAddTask(day: todayKey), const SizedBox(height: 8), const TaskBoard()]
           else ...[
           if (groups.overdue.isNotEmpty)
-            ToggleSection(title: 'Overdue (${groups.overdue.length})', child: list(groups.overdue)),
+            ToggleSection(
+              key: const ValueKey('overdue'),
+              title: 'Overdue (${groups.overdue.length})',
+              child: list(groups.overdue),
+            ),
           ToggleSection(
+            key: const ValueKey('today'),
             title: 'Today',
             trailing: const PlanMyDayButton(),
             child: Column(children: [
@@ -70,8 +81,9 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
             ]),
           ),
           if (groups.upcoming.isNotEmpty)
-            ToggleSection(title: 'Upcoming', child: _upcoming(groups.upcoming, context, today)),
+            ToggleSection(key: const ValueKey('upcoming'), title: 'Upcoming', child: _upcoming(groups.upcoming, context, today)),
           ToggleSection(
+            key: const ValueKey('someday'),
             title: 'Someday',
             child: Column(children: [
               if (groups.someday.isEmpty)
@@ -86,8 +98,14 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
           ),
           if (groups.done.isNotEmpty)
             ToggleSection(
+              key: const ValueKey('done'),
               title: 'Done (${groups.done.length})',
               initiallyOpen: false,
+              trailing: TextButton(
+                style: TextButton.styleFrom(visualDensity: VisualDensity.compact),
+                onPressed: () => clearTasks(context, ref.read(taskRepositoryProvider), groups.done),
+                child: Text('Clear', style: AppText.small.copyWith(color: context.colors.muted)),
+              ),
               child: list(groups.done.take(30).toList()),
             ),
           ],
