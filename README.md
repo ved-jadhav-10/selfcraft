@@ -88,7 +88,3 @@ Back up the keystore and both passwords somewhere safe (a password manager plus 
 - `lib/core`: database (Drift), theme, router, shared widgets, notifications, backup, home widget.
 - `lib/features/<module>`: `data` (repository), `domain` (plain logic), `providers.dart` (Riverpod), `ui`.
 - `test`: logic, repository and widget tests. `test/polish` opens every screen on a small phone with large text to catch layout problems.
-
-## Promo video
-
-`promo/source` builds the store and LinkedIn video from the real app. The `clips_*_test.dart` files record the screens with demo data, `timeline.js` holds the text and timing, `audio.js` generates the soundtrack and `render.js` renders the frames. The finished MP4 is not kept in git.

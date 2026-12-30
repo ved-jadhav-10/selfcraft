@@ -50,7 +50,7 @@ app.*.map.json
 # tooling
 .serena/
 
-# Rendered promo video (large; rebuild from promo/source)
+# Promo video (large)
 promo/*.mp4
 
 # Installable app files
