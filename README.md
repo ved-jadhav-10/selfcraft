@@ -22,7 +22,7 @@ flutter test
 flutter build apk --release --split-per-abi --split-debug-info=build/symbols
 ```
 
-This writes one small APK per chip type to `build/app/outputs/flutter-apk/`. Almost every current phone wants `app-arm64-v8a-release.apk`; `armeabi-v7a` is for old 32-bit phones and `x86_64` for emulators. Keep `build/symbols` to decode crash stack traces (`flutter symbolize`). For the Play Store, `flutter build appbundle` does the per-device split automatically. iOS builds need a Mac with Xcode.
+This writes one small APK per chip type to `build/app/outputs/flutter-apk/`. Almost every current phone wants `app-arm64-v8a-release.apk`; `armeabi-v7a` is for old 32-bit phones and `x86_64` for emulators. Keep `build/symbols` to decode crash stack traces (`flutter symbolize`). For the Play Store, `flutter build appbundle` does the per-device split automatically. iOS builds need a Mac with Xcode; CI builds an unsigned `selfcraft-v1-ios.ipa` on every push, attached to the run next to `selfcraft-v1-android`.
 
 Generated code (Drift) is committed. After changing a table, run:
 

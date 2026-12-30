@@ -52,3 +52,6 @@ app.*.map.json
 
 # Rendered promo video (large; rebuild from promo/source)
 promo/*.mp4
+
+# Installable app files
+/releases/
