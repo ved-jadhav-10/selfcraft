@@ -6,6 +6,8 @@ import 'package:selfcraft/core/db/app_database.dart';
 import 'package:selfcraft/core/db/providers.dart';
 import 'package:selfcraft/core/utils/today_provider.dart';
 import 'package:selfcraft/core/widgets/n_checkbox.dart';
+import 'package:selfcraft/core/settings/providers.dart';
+import 'package:selfcraft/features/finance/domain/finance_logic.dart';
 import 'package:selfcraft/features/finance/providers.dart';
 import 'package:selfcraft/features/goals/providers.dart';
 import 'package:selfcraft/features/reading/providers.dart';
@@ -154,6 +156,24 @@ void main() {
 
     expect(find.text('80 of 50'), findsOneWidget);
     expect(find.text('Over by 30'), findsOneWidget);
+    await close(tester);
+  });
+
+  testWidgets('finance: long amounts fit a small phone at large text', (tester) async {
+    await tester.runAsync(() async {
+      final repo = container.read(financeRepositoryProvider);
+      await repo.add(day: '2026-12-02', amount: 1234567.89, isIncome: true, category: 'Salary');
+      await repo.add(day: '2026-12-02', amount: 1223456.44, isIncome: false, category: 'Fun');
+      await container.read(settingsRepositoryProvider).set(budgetKey('Fun'), '1500000.5');
+    });
+    await open(tester, 'Finance');
+    tester.view.physicalSize = const Size(320, 2400);
+    tester.platformDispatcher.textScaleFactorTestValue = 1.5;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await tester.pumpAndSettle();
+
+    // An overflow would fail the test by itself.
+    expect(find.text('1,223,456.44 of 1,500,000.50'), findsOneWidget);
     await close(tester);
   });
 }

@@ -120,11 +120,19 @@ class _FinanceScreenState extends ConsumerState<FinanceScreen> {
                             style: AppText.small.copyWith(color: c.muted)),
                     ]),
                   ),
-                  Text(
-                    '${t.isIncome ? '+' : '-'}${formatMoney(t.amount)}',
-                    style: AppText.mono.copyWith(
-                      color: t.isIncome ? c.tag(TagColor.green).foreground : c.text,
-                      fontSize: 13,
+                  const SizedBox(width: 12),
+                  // At most about half the row, so the category always keeps some room.
+                  ConstrainedBox(
+                    constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * 0.45),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        '${t.isIncome ? '+' : '-'}${formatMoney(t.amount)}',
+                        style: AppText.mono.copyWith(
+                          color: t.isIncome ? c.tag(TagColor.green).foreground : c.text,
+                          fontSize: 13,
+                        ),
+                      ),
                     ),
                   ),
                 ]),
@@ -151,13 +159,22 @@ class _BudgetRow extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(children: [
-          Expanded(child: Text(line.category, style: AppText.body.copyWith(color: c.text))),
-          Text(
-            budget == null ? formatMoney(line.spent) : '${formatMoney(line.spent)} of ${formatMoney(budget)}',
-            style: AppText.mono.copyWith(color: line.over ? red : c.text, fontSize: 13),
+        // Amounts that don't fit beside the name go on the next line.
+        SizedBox(
+          width: double.infinity,
+          child: Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 12,
+            children: [
+              Text(line.category, style: AppText.body.copyWith(color: c.text)),
+              Text(
+                budget == null ? formatMoney(line.spent) : '${formatMoney(line.spent)} of ${formatMoney(budget)}',
+                style: AppText.mono.copyWith(color: line.over ? red : c.text, fontSize: 13),
+              ),
+            ],
           ),
-        ]),
+        ),
         const SizedBox(height: 4),
         ProgressBar(
           value: line.used ?? (maxSpend == 0 ? 0 : line.spent / maxSpend),

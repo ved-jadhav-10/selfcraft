@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:selfcraft/core/theme/app_theme.dart';
 import 'package:selfcraft/core/widgets/icon_picker.dart';
 import 'package:selfcraft/core/widgets/n_checkbox.dart';
+import 'package:selfcraft/core/widgets/stat_tile.dart';
 import 'package:selfcraft/core/widgets/toggle_section.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -40,5 +41,21 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(picked, 'star');
+  });
+
+  testWidgets('a long stat stays on one line inside its column', (tester) async {
+    await tester.pumpWidget(_wrap(const SizedBox(
+      width: 320,
+      child: Row(children: [
+        Expanded(child: StatTile(value: '80', label: 'Income')),
+        Expanded(child: StatTile(value: '-1,234,567.89', label: 'Net')),
+      ]),
+    )));
+
+    final short = tester.getRect(find.text('80'));
+    final long = tester.getRect(find.text('-1,234,567.89'));
+    expect(long.width, lessThanOrEqualTo(148.01)); // half of 320, less the gap
+    expect(long.height, lessThan(short.height)); // shrunk, not wrapped
+    expect(tester.getTopLeft(find.text('Net')).dy, tester.getTopLeft(find.text('Income')).dy);
   });
 }
