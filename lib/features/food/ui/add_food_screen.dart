@@ -10,6 +10,7 @@ import '../domain/nutrition.dart';
 import '../domain/open_food_facts.dart';
 import '../providers.dart';
 import 'barcode_scanner_screen.dart';
+import 'food_credit.dart';
 import 'food_form_sheet.dart';
 import 'serving_sheet.dart';
 
@@ -174,6 +175,7 @@ class _AddFoodScreenState extends ConsumerState<AddFoodScreen> {
                 detail: [if (p.brand.isNotEmpty) p.brand, '${whole(p.kcal)} kcal per 100 g'].join(' · '),
                 onTap: () => _logOnline(p),
               ),
+            const Padding(padding: EdgeInsets.fromLTRB(20, 8, 20, 8), child: FoodCredit()),
           ],
           if (query.isEmpty && meals.isNotEmpty) ...[
             const _Heading('Saved meals'),

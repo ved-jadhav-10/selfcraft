@@ -12,6 +12,7 @@ import '../../../core/theme/typography.dart';
 import '../../../core/widgets/choice_chips.dart';
 import '../../../core/widgets/page_header.dart';
 import '../../../core/widgets/sub_page_scaffold.dart';
+import '../../food/ui/food_credit.dart';
 import '../../onboarding/ui/onboarding_screen.dart';
 import '../../schedule/domain/event_logic.dart' show formatMinutes;
 import '../../track/modules.dart';
@@ -157,6 +158,7 @@ class SettingsScreen extends ConsumerWidget {
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Text('Selfcraft. Build a better you, one day at a time.', style: AppText.small.copyWith(color: c.muted)),
         ),
+        const Padding(padding: EdgeInsets.fromLTRB(20, 8, 20, 0), child: FoodCredit()),
       ],
     );
   }

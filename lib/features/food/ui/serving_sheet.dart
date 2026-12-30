@@ -1,9 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/db/app_database.dart';
+import '../../../core/db/tables/food.dart';
 import '../../../core/theme/colors.dart';
 import '../../../core/theme/typography.dart';
 import '../domain/nutrition.dart';
+import 'food_credit.dart';
 
 /// Asks how many servings of [food]. Returns the amount, or null if cancelled.
 Future<double?> showServingSheet(
@@ -89,6 +91,7 @@ class _ServingSheetState extends State<_ServingSheet> {
                 child: Text(widget.actionLabel),
               ),
             ),
+            if (f.source == FoodSource.off) const Padding(padding: EdgeInsets.only(top: 12), child: FoodCredit()),
           ],
         ),
       ),

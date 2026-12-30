@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -5,7 +7,13 @@ import 'package:selfcraft/app.dart';
 import 'package:selfcraft/core/db/app_database.dart';
 import 'package:selfcraft/core/db/providers.dart';
 import 'package:selfcraft/core/utils/today_provider.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:selfcraft/features/food/domain/open_food_facts.dart';
 import 'package:selfcraft/features/food/providers.dart';
+import 'package:selfcraft/features/food/ui/add_food_screen.dart';
+import 'package:selfcraft/core/db/tables/food.dart';
+import 'package:selfcraft/core/theme/app_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
@@ -77,6 +85,48 @@ void main() {
     expect(entries, hasLength(2));
     expect(entries.map((e) => e.log.meal.name), containsAll(['breakfast', 'lunch']));
     expect(entries.fold<double>(0, (s, e) => s + e.kcal), 450);
+
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(milliseconds: 1));
+    await tester.runAsync(() => Future.delayed(const Duration(milliseconds: 20)));
+  });
+
+  testWidgets('online results and the foods picked from them credit Open Food Facts', (tester) async {
+    tester.view.physicalSize = const Size(800, 2000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final client = OpenFoodFactsClient(MockClient((_) async => http.Response(
+        jsonEncode({
+          'products': [
+            {'code': '1', 'product_name': 'Hazelnut spread', 'nutriments': {'energy-kcal_100g': 539}},
+          ],
+        }),
+        200)));
+    final container = ProviderContainer(overrides: [
+      appDatabaseProvider.overrideWithValue(db),
+      openFoodFactsProvider.overrideWithValue(client),
+    ]);
+    addTearDown(container.dispose);
+    await tester.pumpWidget(UncontrolledProviderScope(
+      container: container,
+      child: MaterialApp(
+        theme: lightTheme,
+        home: const AddFoodScreen(day: '2026-12-02', meal: MealType.lunch),
+      ),
+    ));
+    await settle(tester);
+    expect(find.textContaining('Open Food Facts'), findsNothing);
+
+    await tester.enterText(find.byType(TextField), 'spread');
+    await tester.pump();
+    await tester.tap(find.textContaining('Search online'));
+    await settle(tester);
+    expect(find.textContaining('Open Food Facts'), findsOneWidget);
+
+    await tester.tap(find.text('Hazelnut spread'));
+    await settle(tester);
+    // One behind on the results, one on the serving sheet.
+    expect(find.textContaining('Open Food Facts'), findsNWidgets(2));
 
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(milliseconds: 1));
