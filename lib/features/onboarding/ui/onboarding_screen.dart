@@ -200,7 +200,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       title: 'Welcome',
       subtitle: 'One quiet place for your habits, plans and health. Everything stays on this phone.',
       children: [
-        point(Icons.wb_sunny_rounded, 'Today', 'Your habits, tasks, meals and sleep at a glance.'),
+        point(Icons.stairs_rounded, 'Today', 'Your habits, tasks, meals and sleep at a glance.'),
         point(Icons.calendar_month_rounded, 'Plan', 'A to-do list and a simple calendar.'),
         point(Icons.grid_view_rounded, 'Track', 'Pages for food, workouts, mood, money and more.'),
         point(Icons.bar_chart_rounded, 'Insights', 'How your week and month went.'),
